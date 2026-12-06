@@ -64,14 +64,14 @@ export default function MobileReadingDock({
 }: MobileReadingDockProps) {
   const bgStyle =
     theme === "sepia"
-      ? "bg-[#f4ecd8]/95 border-[#d8cdb4] text-[#433422]"
+      ? "bg-[#f4ecd8]/95 border-[#d8cdb4] text-[#433422] shadow-2xl"
       : theme === "dark"
-      ? "bg-slate-900/95 border-slate-700/80 text-white"
-      : "bg-white/95 border-slate-200/90 text-slate-900";
+      ? "bg-[#110e2e]/78 border-white/16 text-white shadow-[0_18px_44px_-8px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.16)]"
+      : "bg-white/74 border-white/72 text-[#1E1B4B] shadow-[0_16px_40px_-8px_rgba(79,70,229,0.22),inset_0_1px_0_rgba(255,255,255,0.92)]";
 
   return (
-    <div className="fixed bottom-3 inset-x-3 z-40 flex items-center justify-center pointer-events-none md:hidden animate-slideUp select-none">
-      <div className={`pointer-events-auto flex w-full max-w-sm items-center justify-between rounded-2xl border p-1 sm:p-1.5 shadow-2xl backdrop-blur-xl transition-all duration-200 ${bgStyle}`}>
+    <div className="fixed bottom-4 inset-x-3 z-40 flex items-center justify-center pointer-events-none md:hidden animate-slideUp select-none">
+      <div className={`pointer-events-auto flex w-full max-w-sm items-center justify-between rounded-full border p-1.5 backdrop-blur-[28px] saturate-[180%] transition-all duration-200 ${bgStyle}`}>
         {/* Page Step Buttons */}
         <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
           <button

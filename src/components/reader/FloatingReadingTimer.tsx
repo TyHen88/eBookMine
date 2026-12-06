@@ -376,8 +376,8 @@ export default function FloatingReadingTimer({
     theme === "sepia"
       ? "bg-[#faf6ed]/95 border-[#dcd0b8] text-[#3f3120] shadow-[#2d2215]/20"
       : theme === "dark"
-      ? "bg-slate-900/95 border-slate-700/70 text-slate-100 shadow-black/60"
-      : "bg-white/95 border-slate-200/90 text-slate-800 shadow-slate-900/15";
+      ? "bg-[#141134]/86 border-white/16 text-slate-100 shadow-black/70"
+      : "bg-white/78 border-white/72 text-[#1E1B4B] shadow-[0_20px_48px_-10px_rgba(79,70,229,0.22)]";
 
   // =========================================================================
   // MINIMIZED VIEW - Dedicated Aesthetic for each Timer Style

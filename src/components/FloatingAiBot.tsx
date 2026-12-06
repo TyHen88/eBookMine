@@ -1254,10 +1254,10 @@ export default function FloatingAiBot() {
             height: `${panelHeight}px`,
             zIndex: 65,
           }}
-          className="flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/95 shadow-[0_20px_50px_rgba(5,5,20,0.85)] backdrop-blur-2xl animate-scale-in"
+          className="flex flex-col overflow-hidden rounded-[2rem] border border-white/20 bg-[#120e32]/84 shadow-[0_24px_56px_-10px_rgba(15,0,105,0.65),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-[28px] saturate-[180%] animate-scale-in"
         >
           {/* Clean Minimal Single-Row Top Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-slate-950 px-4 py-3 text-white">
+          <div className="flex items-center justify-between gap-2 border-b border-white/12 bg-white/5 px-4 py-3 text-white">
             <div className="flex items-center gap-2.5 min-w-0">
               <EMaxMiniAvatar
                 size={32}
@@ -1461,7 +1461,7 @@ export default function FloatingAiBot() {
           {/* Chat Input Form with Aligned Add / Clear Book Control Directly Above Input */}
           <form
             onSubmit={handleSubmit}
-            className="border-t border-white/10 bg-slate-950 px-3 pt-2.5 pb-3 space-y-2"
+            className="border-t border-white/12 bg-white/5 px-3 pt-2.5 pb-3 space-y-2 backdrop-blur-xl"
           >
             {/* Aligned Book Attachment Bar Above Input */}
             <div className="flex items-center justify-between gap-2">
@@ -1508,7 +1508,7 @@ export default function FloatingAiBot() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/95 pl-3.5 pr-1.5 py-1 transition-colors focus-within:border-purple-500">
+            <div className="flex items-center gap-2 rounded-full border border-white/18 bg-white/8 pl-4 pr-1.5 py-1 transition-colors focus-within:border-[#818cf8] focus-within:bg-white/12">
               <input
                 type="text"
                 value={input}
@@ -1518,13 +1518,13 @@ export default function FloatingAiBot() {
                     ? `Ask eMax about "${selectedBook.title}"...`
                     : "Ask eMax anything..."
                 }
-                className="flex-1 bg-transparent py-1.5 text-xs text-white outline-none placeholder:text-slate-500"
+                className="flex-1 bg-transparent py-1.5 text-xs text-white outline-none placeholder:text-slate-400"
               />
               <Button
                 type="submit"
                 size="sm"
                 disabled={loading || !input.trim()}
-                className="rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-3.5 py-1.5 text-xs font-extrabold text-white hover:from-purple-500 hover:to-indigo-500"
+                className="rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-4 py-1.5 text-xs font-semibold text-white"
               >
                 {loading ? "..." : "Send"}
               </Button>

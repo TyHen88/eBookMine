@@ -26,10 +26,10 @@ export default function MobileTabSwitcherSheet({
   const isSepia = theme === "sepia";
 
   const containerBg = isDark
-    ? "bg-slate-900 border-slate-700/80 text-white"
+    ? "bg-[#141134]/88 border-white/16 text-white backdrop-blur-[28px]"
     : isSepia
     ? "bg-[#f4ecd8] border-[#d8cdb4] text-[#433422]"
-    : "bg-white border-slate-200 text-slate-900";
+    : "bg-white/86 border-white/78 text-[#1E1B4B] backdrop-blur-[28px]";
 
   const dragHandleBg = isDark
     ? "bg-slate-700"

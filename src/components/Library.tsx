@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BookMeta } from "@/lib/types";
 import BookCard from "./BookCard";
 import BookDetailModal from "./BookDetailModal";
-import { Button, SearchInput, Select, Spinner } from "./ui";
+import { BookSkeletonGrid, SearchInput, Select, Spinner } from "./ui";
 import {
   BookOpenIcon,
   GridIcon,
@@ -137,6 +137,26 @@ export default function Library() {
   }, [books, query, activeTab, category, selectedLang, sortBy]);
 
   const hasMore = filteredAndSorted.length > visible;
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (loading || !hasMore) return;
+    const target = loadMoreRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible((v) => Math.min(filteredAndSorted.length, v + PAGE_SIZE));
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMore, loading, visible, filteredAndSorted.length]);
 
   const handleToggleFavorite = async (book: BookMeta) => {
     const nextFav = !book.favorite;
@@ -183,28 +203,28 @@ export default function Library() {
   }, [books]);
 
   return (
-    <main className="mx-auto w-full max-w-[1380px] space-y-5 px-4 sm:px-6 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 md:pr-10 animate-fade-in">
+    <main className="mx-auto w-full max-w-[1280px] space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
       {/* Personal Library Hero & Continue Reading Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-brand-600 via-indigo-600 to-slate-900 p-5 sm:p-6 text-white shadow-xl shadow-brand-600/15 dark:border-brand-500/25">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl" />
+      <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
+        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
 
         <div className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
-                <BookOpenIcon size={12} className="text-amber-300" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold text-white backdrop-blur-md">
+                <BookOpenIcon size={12} className="text-[#F59E0B]" />
                 <span>Personal eBook Collection</span>
               </span>
-              <span className="rounded-full bg-slate-950/30 px-2.5 py-1 text-[11px] font-bold text-brand-100 ring-1 ring-white/15">
+              <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-semibold text-[#e2dfff] backdrop-blur-md">
                 {books.length} {books.length === 1 ? "Book" : "Books"}
               </span>
             </div>
 
-            <h1 className="font-black tracking-tight text-white [font-size:clamp(1.35rem,1.05rem+1.2vw,2rem)] leading-tight">
+            <h1 className="font-extrabold tracking-[-0.02em] text-white text-[26px] leading-[32px] sm:text-[34px] sm:leading-[42px]">
               Personal Library
             </h1>
-            <p className="max-w-xl text-xs sm:text-sm text-brand-100/90">
+            <p className="max-w-xl text-sm text-[#e2dfff]">
               Browse your personal reading collection, filter by shelf or language, and study with AI insights.
             </p>
           </div>
@@ -212,13 +232,13 @@ export default function Library() {
           {/* Right Column: Continue Reading Spotlight or Quick Library Summary */}
           <div className="lg:col-span-5">
             {topContinue ? (
-              <div className="rounded-2xl border border-white/20 bg-slate-950/35 p-3.5 backdrop-blur-xl shadow-lg">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              <div className="glass-hero-inner rounded-2xl p-4">
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wider text-[#e2dfff]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                     Continue Reading
                   </span>
-                  <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                  <span className="rounded-full bg-white/18 px-2.5 py-0.5 font-label text-[11px] font-semibold text-white">
                     {topContinue.progress.progressPercentage}%
                   </span>
                 </div>
@@ -228,13 +248,13 @@ export default function Library() {
                     bookId={topContinue.book.id}
                     cover={topContinue.book.cover}
                     title={topContinue.book.title}
-                    className="h-16 w-11 sm:h-18 sm:w-13 shrink-0 rounded-lg shadow-sm ring-1 ring-white/30"
+                    className="h-16 w-11 sm:h-18 sm:w-13 shrink-0 rounded-xl shadow-sm ring-1 ring-white/30"
                   />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <h2 className="line-clamp-1 text-xs sm:text-sm font-bold text-white">
+                    <h2 className="line-clamp-1 text-sm font-bold text-white">
                       {topContinue.book.title}
                     </h2>
-                    <div className="flex items-center gap-1.5 text-[11px] text-brand-100">
+                    <div className="flex items-center gap-1.5 text-xs text-[#e2dfff]">
                       <span className="truncate">
                         {topContinue.book.author || "Unknown"}
                       </span>
@@ -244,7 +264,7 @@ export default function Library() {
                         {topContinue.progress.totalPages}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 pt-1">
+                    <div className="flex items-center gap-2 pt-1.5">
                       <Link
                         href={`/read/${topContinue.book.id}`}
                         onMouseEnter={() =>
@@ -253,43 +273,43 @@ export default function Library() {
                         onTouchStart={() =>
                           prefetchPdf(`/api/books/${topContinue.book.id}/file`)
                         }
-                        className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-1 text-[11px] font-bold text-brand-700 shadow-xs transition-all hover:bg-brand-50 active:scale-95"
+                        className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-label text-[11px] font-semibold text-[#4F46E5] shadow-xs transition-all hover:bg-[#eef2ff] active:scale-95"
                       >
                         <BookOpenIcon size={12} /> Continue
                       </Link>
                       <Link
                         href={`/book/${topContinue.book.id}`}
-                        className="inline-flex items-center gap-1 rounded-xl bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md transition-all hover:bg-white/25"
+                        className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/16 px-3 py-1.5 font-label text-[11px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white/25"
                       >
-                        <SparklesIcon size={12} /> Ask AI
+                        <SparklesIcon size={12} className="text-[#F59E0B]" /> Ask AI
                       </Link>
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-white/15 bg-slate-950/30 p-3.5 backdrop-blur-xl text-center">
-                <div className="rounded-xl bg-white/10 p-2">
-                  <span className="block text-base sm:text-lg font-black text-white">
+              <div className="glass-hero-inner grid grid-cols-3 gap-2 rounded-2xl p-3.5 text-center">
+                <div className="rounded-xl bg-white/12 p-2.5">
+                  <span className="block text-base sm:text-lg font-extrabold text-white">
                     {shelfCounts.reading}
                   </span>
-                  <span className="text-[10px] font-semibold text-brand-100">
+                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
                     Reading
                   </span>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2">
-                  <span className="block text-base sm:text-lg font-black text-white">
+                <div className="rounded-xl bg-white/12 p-2.5">
+                  <span className="block text-base sm:text-lg font-extrabold text-white">
                     {shelfCounts.completed}
                   </span>
-                  <span className="text-[10px] font-semibold text-brand-100">
+                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
                     Completed
                   </span>
                 </div>
-                <div className="rounded-xl bg-white/10 p-2">
-                  <span className="block text-base sm:text-lg font-black text-white">
+                <div className="rounded-xl bg-white/12 p-2.5">
+                  <span className="block text-base sm:text-lg font-extrabold text-white">
                     {shelfCounts.favorites}
                   </span>
-                  <span className="text-[10px] font-semibold text-brand-100">
+                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
                     Favorites
                   </span>
                 </div>
@@ -300,10 +320,10 @@ export default function Library() {
       </section>
 
       {/* Unified Filter Tabs & Search Command Bar */}
-      <section className="rounded-3xl border border-slate-200/80 bg-white/90 p-3.5 sm:p-4 shadow-xs backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/90 space-y-3">
+      <section className="glass-card rounded-[2rem] p-4 sm:p-5 space-y-3.5">
         {/* Top Row: Shelf Tabs & View Mode Segmented Pill */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 pb-3 dark:border-slate-800/80">
-          <div className="flex items-center gap-1 overflow-x-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0 flex-1">
+        <div className="glass-divider flex flex-wrap items-center justify-between gap-2.5 border-b pb-3.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto [ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-w-0 flex-1">
             {(
               ["all", "reading", "unread", "completed", "favorites"] as ShelfTab[]
             ).map((t) => (
@@ -311,18 +331,18 @@ export default function Library() {
                 key={t}
                 type="button"
                 onClick={() => setActiveTab(t)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-xs font-semibold transition-all ${
                   activeTab === t
-                    ? "bg-brand-600 text-white shadow-xs shadow-brand-500/20"
-                    : "text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800/70"
+                    ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                    : "text-[#464555] hover:bg-white/60 dark:text-slate-300 dark:hover:bg-white/10"
                 }`}
               >
                 <span>{TAB_LABELS[t]}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold ${
+                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
                     activeTab === t
                       ? "bg-white/20 text-white"
-                      : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                      : "bg-indigo-500/10 text-[#4F46E5] dark:bg-white/10 dark:text-slate-300"
                   }`}
                 >
                   {shelfCounts[t]}
@@ -332,14 +352,14 @@ export default function Library() {
           </div>
 
           {/* Segmented View Switcher (Grid / List) */}
-          <div className="flex items-center rounded-xl bg-slate-100/90 p-1 dark:bg-slate-800/90 shrink-0">
+          <div className="glass-subtle flex items-center rounded-full p-1 shrink-0">
             <button
               type="button"
               onClick={() => setView("grid")}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold transition-all ${
                 view === "grid"
-                  ? "bg-white text-brand-600 shadow-xs dark:bg-slate-900 dark:text-brand-400"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] hover:text-[#1E1B4B] dark:text-slate-300 dark:hover:text-white"
               }`}
               title="Grid View"
             >
@@ -349,10 +369,10 @@ export default function Library() {
             <button
               type="button"
               onClick={() => setView("list")}
-              className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold transition-all ${
                 view === "list"
-                  ? "bg-white text-brand-600 shadow-xs dark:bg-slate-900 dark:text-brand-400"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] hover:text-[#1E1B4B] dark:text-slate-300 dark:hover:text-white"
               }`}
               title="List View"
             >
@@ -402,18 +422,18 @@ export default function Library() {
         </div>
 
         {/* Bottom Row: Language Filter Chips */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/70">
+        <div className="glass-divider flex flex-wrap items-center justify-between gap-2 border-t pt-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 mr-1">
+            <span className="font-label text-[11px] font-semibold text-[#777587] dark:text-slate-400 mr-1">
               Language:
             </span>
             <button
               type="button"
               onClick={() => setSelectedLang("all")}
-              className={`rounded-xl px-3 py-1 text-xs font-bold transition-all ${
+              className={`rounded-full px-3 py-1 font-label text-xs font-semibold transition-all ${
                 selectedLang === "all"
-                  ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-900"
-                  : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700"
+                  ? "bg-[#1E1B4B] text-white shadow-xs dark:bg-white dark:text-[#1E1B4B]"
+                  : "glass-subtle text-[#464555] hover:bg-white/80 dark:text-slate-300 dark:hover:bg-white/15"
               }`}
             >
               All ({languageCounts.all})
@@ -421,10 +441,10 @@ export default function Library() {
             <button
               type="button"
               onClick={() => setSelectedLang("en")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold transition-all ${
                 selectedLang === "en"
-                  ? "bg-brand-600 text-white shadow-xs shadow-brand-500/25"
-                  : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-xs"
+                  : "glass-subtle text-[#464555] hover:bg-white/80 dark:text-slate-300 dark:hover:bg-white/15"
               }`}
             >
               <span>🇬🇧</span>
@@ -433,10 +453,10 @@ export default function Library() {
             <button
               type="button"
               onClick={() => setSelectedLang("km")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label text-xs font-semibold transition-all ${
                 selectedLang === "km"
                   ? "bg-emerald-600 text-white shadow-xs shadow-emerald-500/25"
-                  : "bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700"
+                  : "glass-subtle text-[#464555] hover:bg-white/80 dark:text-slate-300 dark:hover:bg-white/15"
               }`}
             >
               <span>🇰🇭</span>
@@ -444,7 +464,7 @@ export default function Library() {
             </button>
           </div>
 
-          <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+          <span className="font-label text-[11px] font-semibold text-[#777587] dark:text-slate-400">
             Showing {filteredAndSorted.length} matching{" "}
             {filteredAndSorted.length === 1 ? "book" : "books"}
           </span>
@@ -453,18 +473,16 @@ export default function Library() {
 
       {/* Book Grid / List */}
       {loading ? (
-        <div className="flex h-48 items-center justify-center">
-          <Spinner size="lg" />
-        </div>
+        <BookSkeletonGrid count={12} view={view} />
       ) : filteredAndSorted.length === 0 ? (
-        <div className="rounded-3xl border border-slate-200 p-12 text-center text-xs text-slate-500 dark:border-slate-800">
+        <div className="glass-card rounded-[2rem] p-12 text-center text-xs text-[#464555] dark:text-slate-300">
           No books found matching your current filter criteria.
         </div>
       ) : (
         <div
           className={
             view === "grid"
-              ? "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4"
+              ? "grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 sm:gap-4"
               : "space-y-3"
           }
         >
@@ -481,19 +499,15 @@ export default function Library() {
         </div>
       )}
 
-      {/* Load More Button */}
+      {/* Auto-load Infinite Scroll Sentinel */}
       {!loading && hasMore && (
-        <div className="flex flex-col items-center gap-2 pt-2">
-          <p className="text-[11px] text-slate-400 dark:text-slate-500">
-            Showing {Math.min(visible, filteredAndSorted.length)} of {filteredAndSorted.length} books
-          </p>
-          <button
-            onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-2.5 text-xs font-bold text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-600 hover:shadow-md active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
-            Load More Books
-          </button>
+        <div ref={loadMoreRef} className="flex items-center justify-center pt-4">
+          <div className="glass-subtle inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-label text-xs font-semibold text-[#464555] dark:text-slate-300">
+            <Spinner size="sm" />
+            <span>
+              Showing {Math.min(visible, filteredAndSorted.length)} of {filteredAndSorted.length} books…
+            </span>
+          </div>
         </div>
       )}
 

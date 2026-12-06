@@ -140,8 +140,8 @@ export default function ReaderTabBar({
     theme === "sepia"
       ? "bg-[#e2d6be] border-[#d4c6a8]"
       : theme === "dark"
-      ? "bg-slate-950 border-slate-800/90"
-      : "bg-slate-200/70 border-slate-300/80";
+      ? "bg-[#0d0a24]/85 border-white/12 backdrop-blur-xl"
+      : "bg-white/55 border-white/60 backdrop-blur-xl";
 
   return (
     <div

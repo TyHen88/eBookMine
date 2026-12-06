@@ -602,13 +602,13 @@ export default function AdminClient({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200">
+    <div className="min-h-screen text-[#1E1B4B] dark:text-[#f3eeff]">
       {/* Edit Book Modal */}
       {editingBook && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#181445]/35 p-4 backdrop-blur-md">
           <form
             onSubmit={handleSaveBookEdit}
-            className="w-full max-w-lg space-y-4 rounded-3xl border border-slate-200/80 bg-white/95 p-6 shadow-2xl backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95"
+            className="glass-modal w-full max-w-lg space-y-4 rounded-[2rem] p-6"
           >
             <div className="flex items-center justify-between border-b border-slate-200/60 pb-3 dark:border-slate-800/60">
               <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
@@ -710,14 +710,14 @@ export default function AdminClient({
       )}
 
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/90">
-        <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between px-4 py-3 sm:px-6 md:pl-24 md:pr-10">
+      <header className="sticky top-0 z-20 border-b border-white/65 bg-white/68 shadow-[0_8px_28px_-10px_rgba(79,70,229,0.14)] backdrop-blur-[28px] saturate-[180%] dark:border-white/12 dark:bg-[#110e2e]/72">
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-5 py-3 sm:px-6 lg:px-8 md:pl-24">
           <div className="flex items-center gap-3">
             <Link href="/" className={buttonClass({ variant: "ghost", size: "icon-sm" })}>
               <ArrowLeftIcon size={18} />
             </Link>
-            <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <span className="rounded-lg bg-gradient-to-r from-brand-600 to-indigo-600 px-2.5 py-0.5 text-[11px] font-black text-white shadow-xs">
+            <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-[#1E1B4B] dark:text-white flex items-center gap-2">
+              <span className="rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-3 py-0.5 font-label text-[11px] font-semibold text-white shadow-xs">
                 ADMIN
               </span>
               <span>eBookMine Control Center</span>
@@ -726,7 +726,7 @@ export default function AdminClient({
 
           <div className="flex items-center gap-2">
             {statusMsg && (
-              <span className="hidden sm:inline text-xs font-semibold text-brand-600 dark:text-brand-400 animate-pulse">
+              <span className="hidden sm:inline font-label text-xs font-semibold text-[#4F46E5] dark:text-[#c3c0ff] animate-pulse">
                 {statusMsg}
               </span>
             )}
@@ -735,9 +735,9 @@ export default function AdminClient({
       </header>
 
       {/* Main Body Content */}
-      <main className="mx-auto w-full max-w-[1380px] px-4 sm:px-6 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 md:pr-10 space-y-5">
+      <main className="mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 space-y-5">
         {/* Segmented Admin Navigation Bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white/90 p-1.5 shadow-xs backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/90 no-scrollbar scrollbar-none">
+        <div className="glass-card flex items-center gap-1.5 overflow-x-auto rounded-full p-1.5 no-scrollbar scrollbar-none">
           {(
             [
               { id: "books", label: `Manage Books (${bookCounts.totalBooks.toLocaleString()})` },
@@ -751,10 +751,10 @@ export default function AdminClient({
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id as any)}
-              className={`rounded-xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-all ${
+              className={`rounded-full px-4 py-2 font-label text-xs font-semibold whitespace-nowrap transition-all ${
                 activeTab === t.id
-                  ? "bg-brand-600 text-white shadow-xs shadow-brand-500/20"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] hover:bg-white/60 hover:text-[#1E1B4B] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
               }`}
             >
               {t.label}
@@ -765,36 +765,36 @@ export default function AdminClient({
         {activeTab === "books" && (
           <div className="space-y-4">
             {/* Top Exact Metrics Cards */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+              <div className="glass-card rounded-[2rem] p-5">
+                <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Total Books
                 </span>
-                <p className="mt-1 text-2xl font-black text-slate-900 dark:text-white">
+                <p className="mt-1 text-2xl font-extrabold text-[#1E1B4B] dark:text-white">
                   {bookCounts.totalBooks.toLocaleString()}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="glass-card rounded-[2rem] p-5">
+                <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Published Books
                 </span>
-                <p className="mt-1 text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                <p className="mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
                   {bookCounts.publishedCount.toLocaleString()}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="glass-card rounded-[2rem] p-5">
+                <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Draft Books
                 </span>
-                <p className="mt-1 text-2xl font-black text-amber-600 dark:text-amber-400">
+                <p className="mt-1 text-2xl font-extrabold text-[#F59E0B] dark:text-amber-400">
                   {bookCounts.draftCount.toLocaleString()}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <div className="glass-card rounded-[2rem] p-5">
+                <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Drive Synced
                 </span>
-                <p className="mt-1 text-2xl font-black text-brand-600 dark:text-brand-400">
+                <p className="mt-1 text-2xl font-extrabold text-[#4F46E5] dark:text-[#c3c0ff]">
                   {bookCounts.driveSyncedCount.toLocaleString()}
                 </p>
               </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import Header from "@/components/Header";
 import GroupCard from "@/components/groups/GroupCard";
+import { BookSkeletonGrid } from "@/components/ui";
 import {
   StarIcon,
   BookOpenIcon,
@@ -84,20 +85,20 @@ export default function ProfilePage() {
     return (
       <div className="min-h-screen flex flex-col font-sans">
         <Header />
-        <main className="flex-1 max-w-4xl mx-auto px-4 py-20 md:pl-24 md:pr-10 text-center">
-          <div className="rounded-3xl border border-slate-200 bg-white/80 p-12 shadow-xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400 mx-auto mb-4">
+        <main className="flex-1 max-w-4xl mx-auto px-4 py-20 md:pl-24 text-center">
+          <div className="glass-card rounded-[2rem] p-12">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/12 text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff] mx-auto mb-4">
               <UserIcon size={32} />
             </div>
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+            <h1 className="text-2xl font-extrabold text-[#1E1B4B] dark:text-white">
               Sign In to View Your Profile
             </h1>
-            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+            <p className="mt-2 text-sm text-[#464555] dark:text-slate-300 max-w-sm mx-auto">
               Sign in to manage your favorites, view your reading progress, and access your reading groups.
             </p>
             <Link
               href="/login"
-              className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 text-xs font-bold text-white shadow-lg shadow-brand-500/25 transition-all hover:scale-105"
+              className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] font-label text-xs font-semibold text-white shadow-lg transition-all hover:scale-105"
             >
               Sign In
             </Link>
@@ -121,11 +122,11 @@ export default function ProfilePage() {
     <div className="min-h-screen flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1 w-full max-w-[1380px] mx-auto space-y-5 px-4 sm:px-6 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 md:pr-10 animate-fade-in">
+      <main className="flex-1 w-full max-w-[1280px] mx-auto space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
         {/* Profile Hero Section */}
-        <section className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-brand-600 via-indigo-600 to-slate-900 p-5 sm:p-6 text-white shadow-xl shadow-brand-600/15 dark:border-brand-500/25">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-purple-400/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl" />
+        <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
+          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
             {/* User Info */}
@@ -138,22 +139,22 @@ export default function ProfilePage() {
                   className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover ring-2 ring-white/40 shadow-md"
                 />
               ) : (
-                <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 backdrop-blur-md text-white font-black text-xl sm:text-2xl shadow-md">
+                <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/18 ring-1 ring-white/30 backdrop-blur-md text-white font-extrabold text-xl sm:text-2xl shadow-md">
                   {user?.name?.[0]?.toUpperCase() || "U"}
                 </div>
               )}
 
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-2xl font-black tracking-tight text-white">
+                  <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
                     {user?.name || "Book Reader"}
                   </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-extrabold text-white ring-1 ring-white/25 backdrop-blur-md">
-                    <CrownIcon size={10} className="text-amber-300" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/16 px-2.5 py-0.5 font-label text-[10px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
+                    <CrownIcon size={10} className="text-[#F59E0B]" />
                     {user?.role || "READER"}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-brand-100/90 mt-0.5">
+                <p className="text-xs sm:text-sm text-[#e2dfff] mt-0.5">
                   {user?.email}
                 </p>
               </div>
@@ -163,7 +164,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => signOut()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-red-500/80 text-xs font-bold text-white ring-1 ring-white/25 backdrop-blur-md transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/18 hover:bg-red-500/80 font-label text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-md transition-all active:scale-95"
             >
               <LogOutIcon size={14} />
               <span>Sign Out</span>
@@ -171,43 +172,43 @@ export default function ProfilePage() {
           </div>
 
           {/* Stat Cards Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/15 relative z-10">
-            <div className="rounded-2xl border border-white/15 bg-slate-950/30 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-amber-300 mb-1">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/18 relative z-10">
+            <div className="glass-hero-inner rounded-2xl p-3.5">
+              <div className="flex items-center gap-1.5 text-[#F59E0B] mb-1">
                 <StarIcon size={14} filled />
-                <span className="text-xs font-bold text-brand-100">Favorites</span>
+                <span className="font-label text-xs font-semibold text-[#e2dfff]">Favorites</span>
               </div>
-              <p className="text-xl sm:text-2xl font-black text-white">
+              <p className="text-xl sm:text-2xl font-extrabold text-white">
                 {stats.favoritesCount || 0}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-slate-950/30 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-sky-300 mb-1">
+            <div className="glass-hero-inner rounded-2xl p-3.5">
+              <div className="flex items-center gap-1.5 text-[#c3c0ff] mb-1">
                 <BookOpenIcon size={14} />
-                <span className="text-xs font-bold text-brand-100">Reading</span>
+                <span className="font-label text-xs font-semibold text-[#e2dfff]">Reading</span>
               </div>
-              <p className="text-xl sm:text-2xl font-black text-white">
+              <p className="text-xl sm:text-2xl font-extrabold text-white">
                 {stats.inProgressCount || 0}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-slate-950/30 p-3.5 backdrop-blur-md">
+            <div className="glass-hero-inner rounded-2xl p-3.5">
               <div className="flex items-center gap-1.5 text-emerald-300 mb-1">
                 <CheckIcon size={14} />
-                <span className="text-xs font-bold text-brand-100">Completed</span>
+                <span className="font-label text-xs font-semibold text-[#e2dfff]">Completed</span>
               </div>
-              <p className="text-xl sm:text-2xl font-black text-white">
+              <p className="text-xl sm:text-2xl font-extrabold text-white">
                 {stats.completedCount || 0}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-slate-950/30 p-3.5 backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-purple-300 mb-1">
+            <div className="glass-hero-inner rounded-2xl p-3.5">
+              <div className="flex items-center gap-1.5 text-[#d2bbff] mb-1">
                 <UsersIcon size={14} />
-                <span className="text-xs font-bold text-brand-100">Groups</span>
+                <span className="font-label text-xs font-semibold text-[#e2dfff]">Groups</span>
               </div>
-              <p className="text-xl sm:text-2xl font-black text-white">
+              <p className="text-xl sm:text-2xl font-extrabold text-white">
                 {groups.length || stats.groupsCount || 0}
               </p>
             </div>
@@ -215,15 +216,15 @@ export default function ProfilePage() {
         </section>
 
         {/* Tab Navigation */}
-        <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/90 p-2 shadow-xs backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/90 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90">
+        <div className="glass-card flex items-center justify-between gap-2 rounded-[2rem] p-2.5 overflow-x-auto scrollbar-none">
+          <div className="glass-subtle flex items-center gap-1 p-1 rounded-full">
             <button
               type="button"
               onClick={() => setActiveTab("favorites")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-xs font-semibold transition-all whitespace-nowrap ${
                 activeTab === "favorites"
-                  ? "bg-white text-amber-600 shadow-xs dark:bg-slate-900 dark:text-amber-400"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] dark:text-slate-300 hover:text-[#1E1B4B] dark:hover:text-white"
               }`}
             >
               <StarIcon size={13} filled={activeTab === "favorites"} />
@@ -233,10 +234,10 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setActiveTab("in-progress")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-xs font-semibold transition-all whitespace-nowrap ${
                 activeTab === "in-progress"
-                  ? "bg-white text-brand-600 shadow-xs dark:bg-slate-900 dark:text-brand-300"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] dark:text-slate-300 hover:text-[#1E1B4B] dark:hover:text-white"
               }`}
             >
               <BookOpenIcon size={13} />
@@ -246,10 +247,10 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => setActiveTab("groups")}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-xs font-semibold transition-all whitespace-nowrap ${
                 activeTab === "groups"
-                  ? "bg-white text-indigo-600 shadow-xs dark:bg-slate-900 dark:text-indigo-400"
-                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                  : "text-[#464555] dark:text-slate-300 hover:text-[#1E1B4B] dark:hover:text-white"
               }`}
             >
               <UsersIcon size={13} />
@@ -258,7 +259,7 @@ export default function ProfilePage() {
           </div>
           <Link
             href="/library"
-            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-brand-600 hover:underline dark:text-brand-400"
+            className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 font-label text-xs font-semibold text-[#4F46E5] hover:underline dark:text-[#c3c0ff]"
           >
             <span>Explore Library →</span>
           </Link>
@@ -266,14 +267,13 @@ export default function ProfilePage() {
 
         {/* Tab Content */}
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="aspect-[3/4] rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
-            ))}
-          </div>
+          <BookSkeletonGrid
+            count={6}
+            view={activeTab === "in-progress" ? "list" : "grid"}
+          />
         ) : activeTab === "favorites" ? (
           favorites.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
               {favorites.map((book: any) => (
                 <ProfileFavoriteCard
                   key={book.id}
@@ -283,17 +283,17 @@ export default function ProfilePage() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-dashed border-slate-200 bg-white/50 p-8 sm:p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
-              <StarIcon size={32} className="text-slate-300 dark:text-slate-600 mb-2.5" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <div className="glass-card flex flex-col items-center justify-center rounded-[2rem] p-8 sm:p-12 text-center">
+              <StarIcon size={32} className="text-[#777587] dark:text-slate-500 mb-2.5" />
+              <h3 className="text-sm sm:text-base font-bold text-[#1E1B4B] dark:text-white">
                 No Favorite Books Yet
               </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              <p className="mt-1 text-xs text-[#464555] dark:text-slate-300 max-w-sm">
                 Star books in your library or book details to quickly access them in your favorites list.
               </p>
               <Link
                 href="/library"
-                className="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-xs font-bold text-white shadow-xs shadow-brand-500/20 hover:bg-brand-500 transition-all"
+                className="mt-4 px-5 py-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] font-label text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5"
               >
                 Explore Library
               </Link>
@@ -301,23 +301,23 @@ export default function ProfilePage() {
           )
         ) : activeTab === "in-progress" ? (
           inProgress.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
               {inProgress.map((prog: any) => (
                 <ProfileProgressCard key={prog.id} prog={prog} />
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-dashed border-slate-200 bg-white/50 p-8 sm:p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
-              <BookOpenIcon size={32} className="text-slate-300 dark:text-slate-600 mb-2.5" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <div className="glass-card flex flex-col items-center justify-center rounded-[2rem] p-8 sm:p-12 text-center">
+              <BookOpenIcon size={32} className="text-[#777587] dark:text-slate-500 mb-2.5" />
+              <h3 className="text-sm sm:text-base font-bold text-[#1E1B4B] dark:text-white">
                 No Active Reading Progress
               </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              <p className="mt-1 text-xs text-[#464555] dark:text-slate-300 max-w-sm">
                 Open any book in your library to automatically track your reading progress here.
               </p>
               <Link
                 href="/library"
-                className="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-xs font-bold text-white shadow-xs shadow-brand-500/20 hover:bg-brand-500 transition-all"
+                className="mt-4 px-5 py-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] font-label text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5"
               >
                 Start Reading
               </Link>
@@ -325,23 +325,23 @@ export default function ProfilePage() {
           )
         ) : (
           groups.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
               {groups.map((group: any) => (
                 <GroupCard key={group.id} group={group} />
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center rounded-2xl sm:rounded-3xl border border-dashed border-slate-200 bg-white/50 p-8 sm:p-12 text-center dark:border-slate-800 dark:bg-slate-900/50">
-              <UsersIcon size={32} className="text-slate-300 dark:text-slate-600 mb-2.5" />
-              <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <div className="glass-card flex flex-col items-center justify-center rounded-[2rem] p-8 sm:p-12 text-center">
+              <UsersIcon size={32} className="text-[#777587] dark:text-slate-500 mb-2.5" />
+              <h3 className="text-sm sm:text-base font-bold text-[#1E1B4B] dark:text-white">
                 Not in Any Groups Yet
               </h3>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              <p className="mt-1 text-xs text-[#464555] dark:text-slate-300 max-w-sm">
                 Create a reading group or join one with an invite code to share books and read together.
               </p>
               <Link
                 href="/groups"
-                className="mt-4 px-4 py-2 rounded-xl bg-brand-600 text-xs font-bold text-white shadow-xs shadow-brand-500/20 hover:bg-brand-500 transition-all"
+                className="mt-4 px-5 py-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] font-label text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5"
               >
                 Explore Groups
               </Link>
@@ -366,7 +366,7 @@ function ProfileFavoriteCard({
   const readUrl = `/read/${bookId}?from=${encodeURIComponent("/profile")}`;
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200/80 bg-white/90 shadow-xs backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:shadow-brand-500/10 dark:border-slate-800/80 dark:bg-slate-900/80">
+    <div className="glass-card glass-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem]">
       {/* Cover */}
       <Link
         href={readUrl}
@@ -447,7 +447,7 @@ function ProfileProgressCard({ prog }: { prog: any }) {
   const readUrl = `/read/${bookId}?from=${encodeURIComponent("/profile")}`;
 
   return (
-    <div className="flex items-center gap-3 p-3 rounded-xl sm:rounded-2xl border border-slate-200/80 bg-white/90 shadow-xs backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-900/80">
+    <div className="glass-card glass-card-hover flex items-center gap-3 p-3.5 rounded-[1.5rem]">
       <Link
         href={readUrl}
         className="h-14 w-10 sm:h-16 sm:w-11 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 shadow-xs relative block group"

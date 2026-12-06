@@ -241,14 +241,14 @@ export default function VerticalNav() {
 
   return (
     <>
-      {/* Desktop Floating Vertical Navigation Dock (Left side, Icon-only) */}
+      {/* Desktop Floating Vertical Navigation Dock (Left side, Icon-only Liquid Glass Pill) */}
       <aside
         aria-label="Primary Sidebar Navigation"
         style={{
           transform: "translate(0, -50%) translateZ(0)",
           backfaceVisibility: "hidden",
         }}
-        className="fixed left-4 top-1/2 z-40 hidden flex-col items-center gap-2 rounded-3xl border border-slate-200/85 bg-white/90 px-2.5 py-3.5 shadow-2xl shadow-slate-950/10 backdrop-blur-xl transition-colors duration-200 dark:border-slate-800/90 dark:bg-slate-900/90 dark:shadow-black/40 md:flex"
+        className="glass-dock fixed left-4 top-1/2 z-40 hidden flex-col items-center gap-2 rounded-full px-2 py-3 transition-colors duration-200 md:flex"
       >
         <nav aria-label="Workspace Sections" className="flex flex-col gap-1.5">
           {navItems.map((item) => {
@@ -261,19 +261,12 @@ export default function VerticalNav() {
                 aria-label={item.label}
                 onMouseEnter={() => handleDesktopIconHover(item.href, true)}
                 onMouseLeave={() => handleDesktopIconHover(item.href, false)}
-                className={`group relative flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                className={`group relative flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] ${
                   item.active
-                    ? "bg-gradient-to-br from-brand-600 via-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-500/30"
-                    : "text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-white"
+                    ? "bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white shadow-[0_8px_20px_-4px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                    : "text-[#464555] hover:bg-white/65 hover:text-[#1E1B4B] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                 }`}
               >
-                {item.active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-2.5 h-5 w-1 rounded-r-full bg-brand-600 dark:bg-brand-400"
-                  />
-                )}
-
                 <div
                   ref={(el) => {
                     desktopIconRefs.current[item.href] = el;
@@ -288,7 +281,7 @@ export default function VerticalNav() {
 
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute left-full ml-3.5 flex items-center whitespace-nowrap rounded-xl border border-slate-700/60 bg-slate-900/95 px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 dark:border-slate-200/20 dark:bg-slate-100 dark:text-slate-900"
+                  className="pointer-events-none absolute left-full ml-3.5 flex items-center whitespace-nowrap rounded-full border border-white/20 bg-[#1E1B4B]/90 px-3.5 py-1.5 font-label text-xs font-semibold text-white opacity-0 shadow-xl backdrop-blur-xl transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 dark:border-white/25 dark:bg-white/90 dark:text-[#1E1B4B]"
                 >
                   {item.label}
                 </span>
@@ -299,7 +292,7 @@ export default function VerticalNav() {
 
         {(folderLink || isOwner) && (
           <>
-            <div className="h-px w-7 bg-slate-200/90 dark:bg-slate-800" />
+            <div className="h-px w-6 bg-[#1E1B4B]/10 dark:bg-white/15" />
             <div className="flex flex-col gap-1.5">
               {folderLink && isOwner && (
                 <a
@@ -307,7 +300,7 @@ export default function VerticalNav() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Cloud Library Folder"
-                  className="group relative flex h-11 w-11 items-center justify-center rounded-2xl text-slate-600 transition-all duration-200 hover:bg-slate-100/90 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-brand-300"
+                  className="group relative flex h-11 w-11 items-center justify-center rounded-full text-[#464555] transition-all duration-200 hover:bg-white/65 hover:text-[#4F46E5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-[#c3c0ff]"
                 >
                   <FolderIcon
                     size={20}
@@ -315,7 +308,7 @@ export default function VerticalNav() {
                   />
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-xl border border-slate-700/60 bg-slate-900/95 px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 dark:border-slate-200/20 dark:bg-slate-100 dark:text-slate-900"
+                    className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-full border border-white/20 bg-[#1E1B4B]/90 px-3.5 py-1.5 font-label text-xs font-semibold text-white opacity-0 shadow-xl backdrop-blur-xl transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 dark:border-white/25 dark:bg-white/90 dark:text-[#1E1B4B]"
                   >
                     Cloud Drive Folder
                   </span>
@@ -329,18 +322,12 @@ export default function VerticalNav() {
                   aria-label="Admin Control Center"
                   onMouseEnter={() => handleDesktopIconHover("/admin", true)}
                   onMouseLeave={() => handleDesktopIconHover("/admin", false)}
-                  className={`group relative flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                  className={`group relative flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5] ${
                     pathname === "/admin"
-                      ? "bg-gradient-to-br from-brand-600 via-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-500/30"
-                      : "text-slate-600 hover:bg-slate-100/90 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-brand-300"
+                      ? "bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] text-white shadow-[0_8px_20px_-4px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.4)]"
+                      : "text-[#464555] hover:bg-white/65 hover:text-[#4F46E5] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-[#c3c0ff]"
                   }`}
                 >
-                  {pathname === "/admin" && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-2.5 h-5 w-1 rounded-r-full bg-brand-600 dark:bg-brand-400"
-                    />
-                  )}
                   <div
                     ref={(el) => {
                       desktopIconRefs.current["/admin"] = el;
@@ -351,7 +338,7 @@ export default function VerticalNav() {
                   </div>
                   <span
                     role="tooltip"
-                    className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-xl border border-slate-700/60 bg-slate-900/95 px-3 py-1.5 text-xs font-bold text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 dark:border-slate-200/20 dark:bg-slate-100 dark:text-slate-900"
+                    className="pointer-events-none absolute left-full ml-3.5 whitespace-nowrap rounded-full border border-white/20 bg-[#1E1B4B]/90 px-3.5 py-1.5 font-label text-xs font-semibold text-white opacity-0 shadow-xl backdrop-blur-xl transition-all duration-150 -translate-x-1 group-hover:translate-x-0 group-hover:opacity-100 dark:border-white/25 dark:bg-white/90 dark:text-[#1E1B4B]"
                   >
                     Admin Control Center
                   </span>
@@ -361,7 +348,7 @@ export default function VerticalNav() {
           </>
         )}
 
-        <div className="h-px w-7 bg-slate-200/90 dark:bg-slate-800" />
+        <div className="h-px w-6 bg-[#1E1B4B]/10 dark:bg-white/15" />
 
         <div className="flex flex-col items-center gap-1.5">
           <ThemeToggle />
@@ -369,14 +356,14 @@ export default function VerticalNav() {
         </div>
       </aside>
 
-      {/* Clean Icon-Only Mobile Bottom App Bar — Perfectly Centered Sliding Pill */}
+      {/* Floating Liquid Glass Mobile Bottom Pill Dock — Perfectly Centered Sliding Pill */}
       <nav
         ref={bottomBarRef}
         aria-label="Mobile Bottom Navigation"
         style={{
-          bottom: "max(0.75rem, env(safe-area-inset-bottom, 0.75rem))",
+          bottom: "max(1rem, env(safe-area-inset-bottom, 1rem))",
         }}
-        className="fixed left-4 right-4 sm:left-8 sm:right-8 z-40 mx-auto flex h-14 max-w-md items-center justify-between overflow-hidden rounded-full border border-slate-200/80 bg-white/95 px-2 shadow-[0_14px_36px_rgba(15,23,42,0.25)] backdrop-blur-2xl dark:border-slate-800/90 dark:bg-slate-950/95 dark:shadow-[0_14px_40px_rgba(0,0,0,0.75)] md:hidden"
+        className="glass-dock fixed left-4 right-4 sm:left-8 sm:right-8 z-40 mx-auto flex h-14 max-w-md items-center justify-between overflow-hidden rounded-full px-2 md:hidden"
       >
         {/* Navigation Links Container (Relative anchor for the sliding pill) */}
         <div
@@ -388,7 +375,7 @@ export default function VerticalNav() {
             ref={bottomPillRef}
             aria-hidden="true"
             style={{ opacity: 0, left: 0, top: 0 }}
-            className="pointer-events-none absolute rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 shadow-md shadow-brand-500/35"
+            className="pointer-events-none absolute rounded-full bg-gradient-to-br from-[#4F46E5] to-[#7C3AED] shadow-[0_8px_20px_-4px_rgba(79,70,229,0.55),inset_0_1px_0_rgba(255,255,255,0.4)]"
           />
 
           {bottomBarItems.map((item) => {
@@ -404,7 +391,7 @@ export default function VerticalNav() {
                 aria-current={item.active ? "page" : undefined}
                 aria-label={item.label}
                 title={item.label}
-                className="group relative z-10 flex h-11 flex-1 items-center justify-center rounded-2xl select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="group relative z-10 flex h-11 flex-1 items-center justify-center rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]"
               >
                 <div
                   ref={(el) => {
@@ -427,7 +414,7 @@ export default function VerticalNav() {
         </div>
 
         {/* Clean Divider + Theme Toggle */}
-        <div className="relative z-10 ml-1 flex h-8 items-center pl-2 border-l border-slate-200/80 dark:border-slate-800">
+        <div className="relative z-10 ml-1 flex h-8 items-center pl-2 border-l border-[#1E1B4B]/10 dark:border-white/15">
           <ThemeToggle />
         </div>
       </nav>

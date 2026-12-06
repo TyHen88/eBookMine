@@ -105,8 +105,8 @@ export default function ReaderToolbar({
     theme === "sepia"
       ? "bg-[#f4ecd8] border-[#d8cdb4] text-[#433422]"
       : theme === "dark"
-        ? "bg-slate-900/95 border-slate-800 text-white"
-        : "bg-white/95 border-slate-200/90 text-slate-900";
+        ? "bg-[#110e2e]/78 border-white/14 text-white"
+        : "bg-white/70 border-white/65 text-[#1E1B4B]";
 
   // Cycle theme for single mobile button
   const handleCycleTheme = () => {
@@ -117,7 +117,7 @@ export default function ReaderToolbar({
 
   return (
     <header
-      className={`relative z-20 flex h-12 w-full items-center justify-between border-b px-2 sm:px-3 py-1.5 shadow-sm backdrop-blur-md transition-colors ${themeClass}`}
+      className={`relative z-20 flex h-12 w-full items-center justify-between border-b px-2 sm:px-3 py-1.5 shadow-[0_6px_22px_-8px_rgba(79,70,229,0.14)] backdrop-blur-[24px] saturate-[170%] transition-colors ${themeClass}`}
     >
       {/* Left section: Back & Mobile Tab Switcher Chip & New Book (+) & Desktop Sidebar toggle */}
       <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">

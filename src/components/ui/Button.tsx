@@ -6,29 +6,45 @@ import type { ButtonHTMLAttributes } from "react";
  * `<Button>`/`<IconButton>` wrap it for `<button>`s, and links (`<Link>`/`<a>`)
  * reuse the same class string so a link and a button look identical.
  */
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "ghost"
+  | "danger"
+  | "hero"
+  | "glass";
 export type ButtonSize = "sm" | "md" | "lg" | "icon" | "icon-sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap transition-all duration-200 " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 focus-visible:ring-offset-2 " +
-  "focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950 " +
+  "inline-flex items-center justify-center gap-2 rounded-full font-label font-semibold whitespace-nowrap transition-all duration-200 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]/50 focus-visible:ring-offset-2 " +
+  "focus-visible:ring-offset-[#fcf8ff] dark:focus-visible:ring-offset-[#0b091e] " +
   "disabled:pointer-events-none disabled:opacity-50 active:scale-[.97]";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md shadow-brand-500/25 " +
-    "hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-500/40",
+    "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white " +
+    "shadow-[0_8px_22px_-6px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] " +
+    "hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.6),inset_0_1px_0_rgba(255,255,255,0.45)]",
   secondary:
-    "border border-slate-300 bg-white/70 text-slate-700 backdrop-blur-sm " +
-    "hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 " +
-    "dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 " +
-    "dark:hover:border-brand-700 dark:hover:bg-brand-900/40 dark:hover:text-brand-200",
+    "border border-white/65 bg-white/65 text-[#1E1B4B] ring-1 ring-indigo-500/12 backdrop-blur-xl " +
+    "shadow-[0_4px_16px_-4px_rgba(79,70,229,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] " +
+    "hover:bg-white/85 hover:text-[#4F46E5] hover:ring-indigo-500/25 " +
+    "dark:border-white/15 dark:bg-white/10 dark:text-[#f3eeff] dark:ring-white/10 " +
+    "dark:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] " +
+    "dark:hover:bg-white/15 dark:hover:text-white",
   ghost:
-    "text-slate-600 hover:bg-brand-50 hover:text-brand-700 " +
-    "dark:text-slate-300 dark:hover:bg-brand-900/40 dark:hover:text-brand-200",
+    "text-[#464555] hover:bg-white/65 hover:text-[#4F46E5] " +
+    "dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white",
   danger:
-    "bg-red-600 text-white shadow-sm shadow-red-600/25 hover:bg-red-500 hover:shadow-md hover:shadow-red-600/40",
+    "bg-[#ba1a1a] text-white shadow-[0_6px_18px_-4px_rgba(186,26,26,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] " +
+    "hover:bg-red-600 hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(186,26,26,0.55)]",
+  hero:
+    "bg-white text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] " +
+    "hover:bg-[#eef2ff] hover:-translate-y-0.5",
+  glass:
+    "border border-white/30 bg-white/20 text-white backdrop-blur-md " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-white/30 hover:-translate-y-0.5",
 };
 
 const sizes: Record<ButtonSize, string> = {

@@ -218,25 +218,25 @@ export default function BookDetail({ id }: { id: string }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen text-[#1E1B4B] transition-colors dark:text-[#f3eeff]">
       <Header />
 
-      <main className="mx-auto max-w-5xl px-4 py-5 pb-32 sm:pb-24">
+      <main className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8 py-5 pb-32 sm:pb-24 md:pl-24">
         {/* Navigation Breadcrumb */}
         <div className="mb-4 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-md transition-all hover:bg-slate-100 dark:border-slate-800/80 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="glass-card glass-card-hover inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-100"
           >
             <ArrowLeftIcon size={14} />
             Library
           </Link>
 
           {book && (
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <button
                 onClick={handleShare}
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-xs font-medium text-slate-600 shadow-sm backdrop-blur-md transition-all hover:border-brand-300 hover:text-brand-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                className="glass-card glass-card-hover inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold text-[#464555] hover:text-[#4F46E5] dark:text-slate-200"
                 title="Share link"
               >
                 <ShareIcon size={14} />
@@ -245,10 +245,10 @@ export default function BookDetail({ id }: { id: string }) {
 
               <button
                 onClick={toggleFavorite}
-                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur-md transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-xs font-semibold transition-all ${
                   isFavorite
-                    ? "border-amber-300 bg-amber-50 text-amber-600 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-400"
-                    : "border-slate-200/80 bg-white/80 text-slate-600 hover:border-amber-300 hover:text-amber-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                    ? "border border-amber-400/50 bg-amber-400/18 text-[#684000] backdrop-blur-md dark:border-amber-300/35 dark:bg-amber-400/15 dark:text-amber-300"
+                    : "glass-card glass-card-hover text-[#464555] hover:text-[#F59E0B] dark:text-slate-200"
                 }`}
               >
                 <StarIcon size={14} filled={isFavorite} />
@@ -263,15 +263,15 @@ export default function BookDetail({ id }: { id: string }) {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-3">
             <Spinner size="md" />
-            <p className="text-xs font-semibold text-slate-400 animate-pulse">Loading book details...</p>
+            <p className="font-label text-xs font-semibold text-[#777587] animate-pulse">Loading book details...</p>
           </div>
         ) : !book ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white/60 p-12 text-center shadow-lg backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/60">
-            <BookOpenIcon size={40} className="text-slate-300 dark:text-slate-700" />
-            <h2 className="mt-3 text-base font-extrabold text-slate-800 dark:text-slate-100">
+          <div className="glass-card flex flex-col items-center justify-center rounded-[2rem] p-12 text-center">
+            <BookOpenIcon size={40} className="text-[#777587] dark:text-slate-500" />
+            <h2 className="mt-3 text-base font-extrabold text-[#1E1B4B] dark:text-white">
               Book Not Found
             </h2>
-            <p className="mt-1 text-xs text-slate-500 max-w-sm">
+            <p className="mt-1 text-xs text-[#464555] dark:text-slate-300 max-w-sm">
               The requested book was not found in your library or might have been removed.
             </p>
             <Link
@@ -284,14 +284,14 @@ export default function BookDetail({ id }: { id: string }) {
         ) : (
           <div className="space-y-5">
             {/* Hero Card Workspace */}
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xl backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/90 sm:p-6">
-              <div className="pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full bg-brand-500/10 blur-2xl" />
-              <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-amber-500/10 blur-2xl" />
+            <div className="glass-card relative overflow-hidden rounded-[2rem] p-5 sm:p-7">
+              <div className="pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full bg-indigo-500/12 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-violet-500/12 blur-2xl" />
 
               <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start">
                 {/* Cover Image */}
                 <div className="group relative mx-auto w-32 shrink-0 sm:mx-0 sm:w-36">
-                  <div className="relative overflow-hidden rounded-xl border border-slate-200/60 bg-slate-100 shadow-md transition-transform duration-300 group-hover:scale-[1.02] dark:border-slate-800/60 dark:bg-slate-800">
+                  <div className="relative overflow-hidden rounded-2xl border border-white/60 bg-white/40 shadow-md transition-transform duration-300 group-hover:scale-[1.02] dark:border-white/15 dark:bg-white/5">
                     {coverSrc && !coverFailed ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -301,7 +301,7 @@ export default function BookDetail({ id }: { id: string }) {
                         className="aspect-[3/4] w-full object-cover"
                       />
                     ) : (
-                      <div className="flex aspect-[3/4] w-full flex-col items-center justify-center bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-700 p-3 text-center text-white shadow-inner">
+                      <div className="flex aspect-[3/4] w-full flex-col items-center justify-center bg-gradient-to-br from-[#4F46E5] via-[#6366F1] to-[#7C3AED] p-3 text-center text-white shadow-inner">
                         <BookOpenIcon size={24} className="mb-1 text-white/80" />
                         <span className="line-clamp-3 text-[11px] font-bold leading-snug">
                           {book.title}
@@ -312,15 +312,15 @@ export default function BookDetail({ id }: { id: string }) {
                     {/* Badge Overlay */}
                     <div className="absolute top-2 right-2">
                       {pct >= 100 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2 py-0.5 text-[9px] font-bold text-white shadow backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-2.5 py-0.5 font-label text-[9px] font-semibold text-white shadow backdrop-blur-md">
                           <CheckIcon size={10} /> Done
                         </span>
                       ) : pct > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#4F46E5]/90 px-2.5 py-0.5 font-label text-[9px] font-semibold text-white shadow backdrop-blur-md">
                           {pct}%
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2 py-0.5 text-[9px] font-bold text-white shadow backdrop-blur-md">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#1E1B4B]/80 px-2.5 py-0.5 font-label text-[9px] font-semibold text-white shadow backdrop-blur-md">
                           New
                         </span>
                       )}
@@ -330,13 +330,13 @@ export default function BookDetail({ id }: { id: string }) {
                   {/* Progress bar */}
                   {pct > 0 && (
                     <div className="mt-2.5 space-y-1">
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-indigo-500/15 dark:bg-white/10">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-brand-500 via-indigo-500 to-amber-500 transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#F59E0B] transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center justify-between font-label text-[10px] font-semibold text-[#464555] dark:text-slate-300">
                         <span>p. {book.lastPage} of {book.pageCount || "—"}</span>
                         <span>{pct}%</span>
                       </div>
@@ -346,48 +346,48 @@ export default function BookDetail({ id }: { id: string }) {
 
                 {/* Book Details */}
                 <div className="flex-1 space-y-3 min-w-0">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {book.language === "km" ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 font-label text-[11px] font-semibold text-emerald-700 dark:bg-emerald-400/18 dark:text-emerald-300">
                           🇰🇭 Khmer / ភាសាខ្មែរ
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        <span className="glass-subtle inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">
                           🇬🇧 English
                         </span>
                       )}
                       {book.category && book.category !== "Other" && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-950/60 dark:text-brand-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/12 px-2.5 py-0.5 font-label text-[11px] font-semibold text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
                           <TagIcon size={11} />
                           {book.category}
                         </span>
                       )}
                       {book.favorite && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:bg-amber-950/50 dark:text-amber-400">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/18 px-2.5 py-0.5 font-label text-[11px] font-semibold text-[#684000] dark:text-amber-300">
                           <StarIcon size={11} filled /> Favorite
                         </span>
                       )}
                     </div>
 
-                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl leading-snug">
+                    <h1 className="text-[24px] leading-[30px] sm:text-[32px] sm:leading-[40px] font-extrabold tracking-[-0.02em] text-[#1E1B4B] dark:text-white">
                       {book.title}
                     </h1>
 
                     {authorLabel(book.author) && (
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                        By <span className="font-bold text-slate-800 dark:text-slate-200">{book.author}</span>
+                      <p className="text-xs sm:text-sm font-medium text-[#464555] dark:text-slate-300">
+                        By <span className="font-bold text-[#1E1B4B] dark:text-white">{book.author}</span>
                       </p>
                     )}
                   </div>
 
                   {/* Tags */}
                   {book.tags && book.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {book.tags.map((t) => (
                         <span
                           key={t}
-                          className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          className="glass-subtle rounded-full px-2.5 py-0.5 font-label text-[10px] font-medium text-[#464555] dark:text-slate-300"
                         >
                           #{t}
                         </span>
@@ -396,12 +396,12 @@ export default function BookDetail({ id }: { id: string }) {
                   )}
 
                   {/* Action Buttons Hub */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-2.5 pt-1.5">
                     <Link
                       href={`/read/${book.id}`}
                       onMouseEnter={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
                       onTouchStart={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-brand-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                      className={buttonClass({ variant: "primary", size: "md" })}
                     >
                       <BookOpenIcon size={15} />
                       {pct > 0 ? `Continue Reading (p. ${book.lastPage})` : "Start Reading"}
@@ -409,7 +409,7 @@ export default function BookDetail({ id }: { id: string }) {
 
                     <a
                       href={downloadHref}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                      className={buttonClass({ variant: "secondary", size: "md" })}
                       title="Download PDF"
                     >
                       <DownloadIcon size={15} />
@@ -424,53 +424,53 @@ export default function BookDetail({ id }: { id: string }) {
                           setIsAddToGroupOpen(true);
                         }
                       }}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-2.5 text-xs font-bold text-brand-600 shadow-sm transition-all hover:bg-brand-100 hover:scale-[1.02] active:scale-[0.98] dark:border-brand-900/60 dark:bg-brand-950/40 dark:text-brand-300"
+                      className={buttonClass({ variant: "secondary", size: "md" })}
                       title="Add this book to a Reading Group"
                     >
-                      <UsersIcon size={15} />
+                      <UsersIcon size={15} className="text-[#4F46E5] dark:text-[#c3c0ff]" />
                       <span>Add to Reading Group</span>
                     </button>
                   </div>
                 </div>
               </div>
               {/* Stats Widgets Grid */}
-              <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800/80 sm:grid-cols-4 sm:gap-3">
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 dark:border-slate-800/60 dark:bg-slate-800/40">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300/90">
-                    <BookOpenIcon size={13} className="text-brand-500" />
+              <div className="glass-divider mt-5 grid grid-cols-2 gap-2.5 border-t pt-4 sm:grid-cols-4 sm:gap-3">
+                <div className="glass-subtle rounded-2xl p-3">
+                  <div className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">
+                    <BookOpenIcon size={13} className="text-[#4F46E5]" />
                     <span>Page Size</span>
                   </div>
-                  <p className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">
-                    {book.pageCount ? `${book.pageCount} pages` : <span className="animate-pulse text-brand-600">Detecting...</span>}
+                  <p className="mt-0.5 text-xs font-bold text-[#1E1B4B] dark:text-white">
+                    {book.pageCount ? `${book.pageCount} pages` : <span className="animate-pulse text-[#4F46E5]">Detecting...</span>}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 dark:border-slate-800/60 dark:bg-slate-800/40">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300/90">
-                    <ClockIcon size={13} className="text-indigo-500" />
+                <div className="glass-subtle rounded-2xl p-3">
+                  <div className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">
+                    <ClockIcon size={13} className="text-[#7C3AED]" />
                     <span>Est. Time</span>
                   </div>
-                  <p className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">
+                  <p className="mt-0.5 text-xs font-bold text-[#1E1B4B] dark:text-white">
                     {readTimeEst}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 dark:border-slate-800/60 dark:bg-slate-800/40">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300/90">
-                    <FileTextIcon size={13} className="text-purple-500" />
+                <div className="glass-subtle rounded-2xl p-3">
+                  <div className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">
+                    <FileTextIcon size={13} className="text-[#4F46E5]" />
                     <span>File Size</span>
                   </div>
-                  <p className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">
-                    {book.sizeBytes ? formatBytes(book.sizeBytes) : <span className="animate-pulse text-purple-600">Calculating...</span>}
+                  <p className="mt-0.5 text-xs font-bold text-[#1E1B4B] dark:text-white">
+                    {book.sizeBytes ? formatBytes(book.sizeBytes) : <span className="animate-pulse text-[#7C3AED]">Calculating...</span>}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 dark:border-slate-800/60 dark:bg-slate-800/40">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-300/90">
-                    <TagIcon size={13} className="text-amber-500" />
+                <div className="glass-subtle rounded-2xl p-3">
+                  <div className="flex items-center gap-1.5 font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">
+                    <TagIcon size={13} className="text-[#F59E0B]" />
                     <span>Added</span>
                   </div>
-                  <p className="mt-0.5 text-xs font-bold text-slate-900 dark:text-white">
+                  <p className="mt-0.5 text-xs font-bold text-[#1E1B4B] dark:text-white">
                     {formatDate(book.addedAt)}
                   </p>
                 </div>
@@ -481,11 +481,11 @@ export default function BookDetail({ id }: { id: string }) {
             <div className="space-y-5">
               {/* Recommended & Related Books */}
               {related.length > 0 && (
-                <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-lg backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/80">
-                  <h3 className="mb-3 text-sm font-extrabold text-slate-900 dark:text-white">
+                <div className="glass-card rounded-[2rem] p-5 sm:p-6">
+                  <h3 className="mb-3.5 text-base font-bold text-[#1E1B4B] dark:text-white">
                     Recommended & Related Books
                   </h3>
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+                  <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-6">
                     {related.map((r, i) => (
                       <BookCard
                         key={r.id}
@@ -503,32 +503,32 @@ export default function BookDetail({ id }: { id: string }) {
 
               {/* Saved Notes & Bookmarks Summary Card (if any exist) */}
               {isOwner && (notes.length > 0 || bookmarks.length > 0 || highlights.length > 0) && (
-                <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-5 shadow-lg backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/80 space-y-3">
+                <div className="glass-card rounded-[2rem] p-5 sm:p-6 space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-base font-bold text-[#1E1B4B] dark:text-white">
                       Your Saved Annotations & Bookmarks
                     </h3>
                     <Link
                       href={`/read/${book.id}`}
                       onMouseEnter={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
                       onTouchStart={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
-                      className="text-xs font-bold text-brand-600 hover:underline dark:text-brand-400"
+                      className="font-label text-xs font-semibold text-[#4F46E5] hover:underline dark:text-[#c3c0ff]"
                     >
                       Open in Reader →
                     </Link>
                   </div>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
-                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
-                      <span className="text-slate-500 dark:text-slate-400">Notes:</span>
-                      <span className="font-bold ml-1.5 text-slate-900 dark:text-white">{notes.length}</span>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs">
+                    <div className="glass-subtle rounded-2xl p-3.5">
+                      <span className="text-[#464555] dark:text-slate-300">Notes:</span>
+                      <span className="font-bold ml-1.5 text-[#1E1B4B] dark:text-white">{notes.length}</span>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
-                      <span className="text-slate-500 dark:text-slate-400">Highlights:</span>
-                      <span className="font-bold ml-1.5 text-slate-900 dark:text-white">{highlights.length}</span>
+                    <div className="glass-subtle rounded-2xl p-3.5">
+                      <span className="text-[#464555] dark:text-slate-300">Highlights:</span>
+                      <span className="font-bold ml-1.5 text-[#1E1B4B] dark:text-white">{highlights.length}</span>
                     </div>
-                    <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
-                      <span className="text-slate-500 dark:text-slate-400">Bookmarks:</span>
-                      <span className="font-bold ml-1.5 text-slate-900 dark:text-white">{bookmarks.length}</span>
+                    <div className="glass-subtle rounded-2xl p-3.5">
+                      <span className="text-[#464555] dark:text-slate-300">Bookmarks:</span>
+                      <span className="font-bold ml-1.5 text-[#1E1B4B] dark:text-white">{bookmarks.length}</span>
                     </div>
                   </div>
                 </div>

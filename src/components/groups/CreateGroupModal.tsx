@@ -56,8 +56,8 @@ export default function CreateGroupModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181445]/35 backdrop-blur-md animate-fade-in">
+      <div className="glass-modal relative w-full max-w-lg overflow-hidden rounded-[2rem] text-[#1E1B4B] dark:text-[#f3eeff] transition-all">
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5 dark:border-slate-800/80">
           <div className="flex items-center gap-3">

@@ -105,14 +105,14 @@ export default function ReaderSidebar({
     <>
       {/* Mobile Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs md:hidden animate-fadeIn"
+        className="fixed inset-0 z-40 bg-[#181445]/35 backdrop-blur-md md:hidden animate-fadeIn"
         onClick={onClose}
       />
 
-      <aside className="fixed inset-y-0 left-0 z-50 flex h-full w-[88vw] max-w-xs md:relative md:inset-auto md:z-30 md:w-72 lg:w-80 flex-col border-r border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 transition-all animate-slideRight">
+      <aside className="fixed inset-y-0 left-0 z-50 flex h-full w-[88vw] max-w-xs md:relative md:inset-auto md:z-30 md:w-72 lg:w-80 flex-col border-r border-white/60 bg-white/75 shadow-[12px_0_36px_-10px_rgba(79,70,229,0.16)] backdrop-blur-[28px] saturate-[180%] dark:border-white/14 dark:bg-[#141134]/82 transition-all animate-slideRight">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-100 p-3.5 dark:border-slate-800">
-        <h3 className="text-xs font-bold text-slate-900 dark:text-white">
+      <div className="glass-divider flex items-center justify-between border-b p-3.5">
+        <h3 className="text-xs font-bold text-[#1E1B4B] dark:text-white">
           Document Overview
         </h3>
         <button

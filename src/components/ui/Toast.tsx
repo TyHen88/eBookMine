@@ -47,29 +47,37 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-full shadow-2xl border backdrop-blur-xl transition-all duration-300 animate-slideDown max-w-full ${
+            className={`glass-dock pointer-events-auto flex items-center justify-between gap-3 px-4 py-2.5 rounded-full transition-all duration-300 animate-fade-in-down max-w-full text-[#1E1B4B] dark:text-white ${
               toast.type === "success"
-                ? "bg-slate-900/95 border-emerald-500/50 text-white shadow-emerald-950/40"
+                ? "ring-1 ring-emerald-500/35"
                 : toast.type === "error"
-                ? "bg-slate-900/95 border-rose-500/50 text-white shadow-rose-950/40"
-                : "bg-slate-900/95 border-slate-700/80 text-white shadow-black/50"
+                ? "ring-1 ring-rose-500/40"
+                : "ring-1 ring-indigo-500/30"
             }`}
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="shrink-0">
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                  toast.type === "success"
+                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                    : toast.type === "error"
+                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400"
+                    : "bg-indigo-500/15 text-[#4F46E5] dark:text-indigo-300"
+                }`}
+              >
                 {toast.type === "success" ? (
-                  <CheckIcon size={16} className="text-emerald-400" />
+                  <CheckIcon size={14} />
                 ) : toast.type === "error" ? (
-                  <AlertTriangleIcon size={16} className="text-rose-400" />
+                  <AlertTriangleIcon size={14} />
                 ) : (
-                  <InfoIcon size={16} className="text-brand-400" />
+                  <InfoIcon size={14} />
                 )}
               </span>
-              <p className="text-xs font-semibold truncate">{toast.message}</p>
+              <p className="font-label text-xs font-semibold truncate">{toast.message}</p>
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="shrink-0 rounded-full p-0.5 text-slate-400 hover:bg-white/10 hover:text-white transition"
+              className="shrink-0 rounded-full p-1 text-[#777587] hover:bg-indigo-500/10 hover:text-[#1E1B4B] dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white transition"
               aria-label="Dismiss notification"
             >
               <XIcon size={13} />

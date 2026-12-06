@@ -225,11 +225,11 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
       </div>
 
       {/* Main Glassmorphic Auth Container Card */}
-      <div className="w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-2xl backdrop-blur-2xl dark:border-slate-800/80 dark:bg-slate-900/80 grid grid-cols-1 md:grid-cols-12">
+      <div className="glass-modal w-full max-w-5xl overflow-hidden rounded-[2rem] grid grid-cols-1 md:grid-cols-12">
         {/* Left Side: Creative Brand Showcase Panel */}
-        <div className="relative hidden md:flex md:col-span-5 flex-col justify-between p-8 bg-gradient-to-br from-brand-600 via-brand-500 to-indigo-700 text-white overflow-hidden">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-          <div className="absolute -left-16 -bottom-16 h-64 w-64 rounded-full bg-indigo-400/20 blur-2xl pointer-events-none" />
+        <div className="glass-hero relative hidden md:flex md:col-span-5 flex-col justify-between p-8 text-white overflow-hidden rounded-none border-0 border-r border-white/20">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/15 blur-2xl pointer-events-none" />
+          <div className="absolute -left-16 -bottom-16 h-64 w-64 rounded-full bg-[#c3c0ff]/20 blur-2xl pointer-events-none" />
 
           {/* Header */}
           <div className="relative z-10">
@@ -238,17 +238,17 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                 <LogoIcon size={24} />
               </div>
               <div>
-                <span className="text-xl font-black tracking-tight text-white">eBookMine</span>
-                <span className="block text-[10px] font-medium text-brand-100">Personal AI Library Engine</span>
+                <span className="text-xl font-extrabold tracking-tight text-white">eBookMine</span>
+                <span className="block font-label text-[10px] font-medium text-[#e2dfff]">Personal AI Library Engine</span>
               </div>
             </div>
 
             <div className="mt-10 space-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-                <SparklesIcon size={13} className="text-amber-300" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold backdrop-blur-md">
+                <SparklesIcon size={13} className="text-[#F59E0B]" />
                 <span>Next-Gen Reading & Study Workspace</span>
               </span>
-              <h2 className="text-2xl font-black leading-tight text-white sm:text-3xl">
+              <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
                 Read Deeply. Learn Faster.
               </h2>
             </div>
@@ -259,21 +259,21 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
             {SHOWCASE_ITEMS.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="group flex items-start gap-3 rounded-2xl bg-white/10 p-3.5 backdrop-blur-md ring-1 ring-white/15 transition-all duration-300 hover:bg-white/20 hover:scale-[1.02]"
+                className="glass-hero-inner group flex items-start gap-3 rounded-2xl p-3.5 transition-all duration-300 hover:bg-white/20 hover:scale-[1.02]"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white shadow-sm">
                   <Icon size={18} />
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-white">{title}</h4>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-brand-100/90">{desc}</p>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#e2dfff]">{desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Footer Badge */}
-          <div className="relative z-10 border-t border-white/15 pt-4 text-[11px] text-brand-100/80 flex items-center justify-between">
+          <div className="relative z-10 border-t border-white/18 pt-4 font-label text-[11px] text-[#e2dfff] flex items-center justify-between">
             <span>Powered by Next.js & Neon PostgreSQL</span>
             <span>v2.0</span>
           </div>
@@ -313,7 +313,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
             {tab === "signin" && (
               <form onSubmit={handleSignIn} className="space-y-4 mt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                     Email Address
                   </label>
                   <input
@@ -322,19 +322,19 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="mt-1.5 w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white dark:focus:border-brand-500"
+                    className="glass-input mt-1.5 w-full rounded-2xl p-3 text-xs outline-none"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                    <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                       Password
                     </label>
                     <button
                       type="button"
                       onClick={() => handleTabChange("forgot")}
-                      className="text-[11px] font-bold text-brand-600 hover:underline dark:text-brand-400"
+                      className="font-label text-[11px] font-semibold text-[#4F46E5] hover:underline dark:text-[#c3c0ff]"
                     >
                       Forgot Password?
                     </button>
@@ -346,12 +346,12 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 pr-10 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white dark:focus:border-brand-500"
+                      className="glass-input w-full rounded-2xl p-3 pr-10 text-xs outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777587] hover:text-[#1E1B4B] dark:hover:text-white"
                     >
                       {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
                     </button>
@@ -360,7 +360,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
 
                 <Button
                   type="submit"
-                  className="w-full py-3 text-xs font-extrabold rounded-2xl shadow-md shadow-brand-500/25"
+                  className="w-full py-3 text-xs font-semibold"
                   disabled={loading}
                 >
                   {loading ? <Spinner size="sm" /> : "Sign In to Workspace"}
@@ -372,7 +372,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
             {tab === "signup" && (
               <form onSubmit={handleRegister} className="space-y-4 mt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                     Full Name
                   </label>
                   <input
@@ -380,12 +380,12 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="mt-1.5 w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                    className="glass-input mt-1.5 w-full rounded-2xl p-3 text-xs outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                     Email Address
                   </label>
                   <div className="mt-1.5 flex gap-2">
@@ -395,7 +395,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                      className="glass-input w-full rounded-2xl p-3 text-xs outline-none"
                     />
                     <Button
                       type="button"
@@ -403,7 +403,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       size="sm"
                       onClick={() => handleSendOtp("VERIFY_EMAIL")}
                       disabled={loading || !email.trim()}
-                      className="shrink-0 rounded-2xl text-[11px] font-bold px-3.5"
+                      className="shrink-0 text-[11px] font-semibold px-4"
                     >
                       {otpSent ? "Resend OTP" : "Send OTP"}
                     </Button>
@@ -412,7 +412,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
 
                 {otpSent && (
                   <div>
-                    <label className="block text-xs font-bold text-brand-600 dark:text-brand-400">
+                    <label className="block font-label text-xs font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">
                       6-Digit OTP Verification Code
                     </label>
                     <input
@@ -422,13 +422,13 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="123456"
-                      className="mt-1.5 w-full tracking-widest text-center font-mono font-black rounded-2xl border border-brand-300 bg-brand-50/50 p-3 text-base outline-none focus:border-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-white"
+                      className="glass-input mt-1.5 w-full tracking-widest text-center font-mono font-black rounded-2xl p-3 text-base outline-none"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                     Password
                   </label>
                   <input
@@ -438,13 +438,13 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
-                    className="mt-1.5 w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                    className="glass-input mt-1.5 w-full rounded-2xl p-3 text-xs outline-none"
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full py-3 text-xs font-extrabold rounded-2xl shadow-md shadow-brand-500/25"
+                  className="w-full py-3 text-xs font-semibold"
                   disabled={loading || !otpSent}
                 >
                   {loading ? <Spinner size="sm" /> : "Verify OTP & Create Account"}
@@ -456,7 +456,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
             {tab === "forgot" && (
               <form onSubmit={handleResetPassword} className="space-y-4 mt-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                     Registered Email Address
                   </label>
                   <div className="mt-1.5 flex gap-2">
@@ -466,7 +466,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                      className="glass-input w-full rounded-2xl p-3 text-xs outline-none"
                     />
                     <Button
                       type="button"
@@ -474,7 +474,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                       size="sm"
                       onClick={() => handleSendOtp("FORGOT_PASSWORD")}
                       disabled={loading || !email.trim()}
-                      className="shrink-0 rounded-2xl text-[11px] font-bold px-3.5"
+                      className="shrink-0 text-[11px] font-semibold px-4"
                     >
                       {otpSent ? "Resend OTP" : "Send OTP"}
                     </Button>
@@ -484,7 +484,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                 {otpSent && (
                   <>
                     <div>
-                      <label className="block text-xs font-bold text-brand-600 dark:text-brand-400">
+                      <label className="block font-label text-xs font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">
                         6-Digit Password Reset OTP Code
                       </label>
                       <input
@@ -494,11 +494,11 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value)}
                         placeholder="123456"
-                        className="mt-1.5 w-full tracking-widest text-center font-mono font-black rounded-2xl border border-brand-300 bg-brand-50/50 p-3 text-base outline-none focus:border-brand-500 dark:border-brand-800 dark:bg-brand-950/40 dark:text-white"
+                        className="glass-input mt-1.5 w-full tracking-widest text-center font-mono font-black rounded-2xl p-3 text-base outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                      <label className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200">
                         New Password
                       </label>
                       <input
@@ -508,7 +508,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter new password"
-                        className="mt-1.5 w-full rounded-2xl border border-slate-200/90 bg-slate-50/50 p-3 text-xs outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800/50 dark:text-white"
+                        className="glass-input mt-1.5 w-full rounded-2xl p-3 text-xs outline-none"
                       />
                     </div>
                   </>
@@ -516,7 +516,7 @@ export default function SignIn({ initialTab = "signin" }: { initialTab?: AuthTab
 
                 <Button
                   type="submit"
-                  className="w-full py-3 text-xs font-extrabold rounded-2xl shadow-md shadow-brand-500/25"
+                  className="w-full py-3 text-xs font-semibold"
                   disabled={loading || !otpSent}
                 >
                   {loading ? <Spinner size="sm" /> : "Verify OTP & Reset Password"}

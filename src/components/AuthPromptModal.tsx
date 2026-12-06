@@ -137,24 +137,24 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#181445]/35 p-4 backdrop-blur-md animate-fade-in">
+      <div className="glass-modal w-full max-w-md rounded-[2rem] p-6 text-[#1E1B4B] dark:text-[#f3eeff]">
         {/* Header Bar */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-400 text-white shadow-md">
+            <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#4F46E5] to-[#7C3AED] text-white shadow-md">
               <LockIcon size={18} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-bold text-[#1E1B4B] dark:text-white">
                 {mode === "signin" ? "Sign In Required" : mode === "signup" ? "Create Account" : "Reset Password"}
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[#464555] dark:text-slate-300">
                 Access your eBookMine library features
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <button onClick={onClose} className="rounded-full p-1 text-[#777587] hover:bg-indigo-500/10 hover:text-[#1E1B4B] dark:hover:text-white">
             <XIcon size={18} />
           </button>
         </div>
@@ -172,23 +172,23 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
           {mode === "signin" && (
             <form onSubmit={handleSignIn} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Email Address</label>
+                <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Email Address</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="glass-input mt-1 w-full rounded-2xl p-2.5 text-xs outline-none"
                 />
               </div>
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Password</label>
+                  <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Password</label>
                   <button
                     type="button"
                     onClick={() => setMode("forgot")}
-                    className="text-[10px] font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                    className="font-label text-[10px] font-semibold text-[#4F46E5] hover:underline dark:text-[#c3c0ff]"
                   >
                     Forgot?
                   </button>
@@ -199,10 +199,10 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="glass-input mt-1 w-full rounded-2xl p-2.5 text-xs outline-none"
                 />
               </div>
-              <Button type="submit" className="w-full py-2.5 text-xs font-extrabold rounded-2xl" disabled={loading}>
+              <Button type="submit" className="w-full py-2.5 text-xs font-semibold" disabled={loading}>
                 {loading ? <Spinner size="sm" /> : "Sign In"}
               </Button>
             </form>
@@ -211,17 +211,17 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
           {mode === "signup" && (
             <form onSubmit={handleRegister} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Full Name</label>
+                <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Full Name</label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
-                  className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="glass-input mt-1 w-full rounded-2xl p-2.5 text-xs outline-none"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Email Address</label>
+                <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Email Address</label>
                 <div className="mt-1 flex gap-2">
                   <input
                     type="email"
@@ -229,7 +229,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="glass-input w-full rounded-2xl p-2.5 text-xs outline-none"
                   />
                   <Button
                     type="button"
@@ -237,7 +237,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                     size="sm"
                     onClick={() => handleSendOtp("VERIFY_EMAIL")}
                     disabled={loading || !email.trim()}
-                    className="shrink-0 text-[10px] rounded-2xl px-3"
+                    className="shrink-0 text-[10px] px-3.5"
                   >
                     {otpSent ? "Resend" : "Send OTP"}
                   </Button>
@@ -246,7 +246,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
 
               {otpSent && (
                 <div>
-                  <label className="block text-[11px] font-bold text-brand-600 dark:text-brand-400">6-Digit OTP Code</label>
+                  <label className="block font-label text-[11px] font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">6-Digit OTP Code</label>
                   <input
                     type="text"
                     required
@@ -254,13 +254,13 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value)}
                     placeholder="123456"
-                    className="mt-1 w-full text-center font-mono font-black rounded-2xl border border-brand-300 bg-brand-50/50 p-2.5 text-sm outline-none dark:border-brand-800 dark:bg-brand-950/40 dark:text-white"
+                    className="glass-input mt-1 w-full text-center font-mono font-black rounded-2xl p-2.5 text-sm outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Password</label>
+                <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Password</label>
                 <input
                   type="password"
                   required
@@ -268,11 +268,11 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="glass-input mt-1 w-full rounded-2xl p-2.5 text-xs outline-none"
                 />
               </div>
 
-              <Button type="submit" className="w-full py-2.5 text-xs font-extrabold rounded-2xl" disabled={loading || !otpSent}>
+              <Button type="submit" className="w-full py-2.5 text-xs font-semibold" disabled={loading || !otpSent}>
                 {loading ? <Spinner size="sm" /> : "Create Account"}
               </Button>
             </form>
@@ -281,7 +281,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
           {mode === "forgot" && (
             <form onSubmit={handleResetPassword} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">Email Address</label>
+                <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">Email Address</label>
                 <div className="mt-1 flex gap-2">
                   <input
                     type="email"
@@ -289,7 +289,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="glass-input w-full rounded-2xl p-2.5 text-xs outline-none"
                   />
                   <Button
                     type="button"
@@ -297,7 +297,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                     size="sm"
                     onClick={() => handleSendOtp("FORGOT_PASSWORD")}
                     disabled={loading || !email.trim()}
-                    className="shrink-0 text-[10px] rounded-2xl px-3"
+                    className="shrink-0 text-[10px] px-3.5"
                   >
                     {otpSent ? "Resend" : "Send OTP"}
                   </Button>
@@ -307,7 +307,7 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
               {otpSent && (
                 <>
                   <div>
-                    <label className="block text-[11px] font-bold text-brand-600 dark:text-brand-400">6-Digit Reset Code</label>
+                    <label className="block font-label text-[11px] font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">6-Digit Reset Code</label>
                     <input
                       type="text"
                       required
@@ -315,11 +315,11 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="123456"
-                      className="mt-1 w-full text-center font-mono font-black rounded-2xl border border-brand-300 bg-brand-50/50 p-2.5 text-sm outline-none dark:border-brand-800 dark:bg-brand-950/40 dark:text-white"
+                      className="glass-input mt-1 w-full text-center font-mono font-black rounded-2xl p-2.5 text-sm outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300">New Password</label>
+                    <label className="block font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200">New Password</label>
                     <input
                       type="password"
                       required
@@ -327,13 +327,13 @@ export default function AuthPromptModal({ onClose }: AuthPromptModalProps) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter new password"
-                      className="mt-1 w-full rounded-2xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs outline-none focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="glass-input mt-1 w-full rounded-2xl p-2.5 text-xs outline-none"
                     />
                   </div>
                 </>
               )}
 
-              <Button type="submit" className="w-full py-2.5 text-xs font-extrabold rounded-2xl" disabled={loading || !otpSent}>
+              <Button type="submit" className="w-full py-2.5 text-xs font-semibold" disabled={loading || !otpSent}>
                 {loading ? <Spinner size="sm" /> : "Reset Password"}
               </Button>
             </form>

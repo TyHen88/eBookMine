@@ -50,14 +50,14 @@ export default function BookDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-[#181445]/35 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md animate-scale-in overflow-hidden rounded-2xl bg-white p-6 shadow-2xl shadow-brand-500/10 ring-1 ring-slate-900/5 dark:bg-slate-900 dark:ring-white/10"
+        className="glass-modal relative w-full max-w-md animate-scale-in overflow-hidden rounded-[2rem] p-6 text-[#1E1B4B] dark:text-[#f3eeff]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#F59E0B]" />
 
         <div className="mb-5 flex items-start gap-4">
           {book.cover ? (

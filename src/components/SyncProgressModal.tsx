@@ -106,7 +106,7 @@ export default function SyncProgressModal({
       />
 
       {/* Modal Card */}
-      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-slate-200/90 bg-white/95 p-6 shadow-2xl backdrop-blur-2xl transition-all duration-300 dark:border-slate-800/90 dark:bg-slate-900/95 animate-scale-in">
+      <div className="glass-modal relative z-10 w-full max-w-md overflow-hidden rounded-[2rem] p-6 text-[#1E1B4B] dark:text-[#f3eeff] transition-all duration-300 animate-scale-in">
         {/* Ambient Top Glow */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 h-24 w-48 rounded-full bg-brand-500/20 blur-2xl pointer-events-none" />
 

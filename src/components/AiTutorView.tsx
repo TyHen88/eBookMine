@@ -243,11 +243,11 @@ export default function AiTutorView({ bookId: propBookId }: AiTutorViewProps) {
   };
 
   return (
-    <div className="relative flex flex-col min-h-[calc(100dvh-160px)] w-full rounded-3xl border border-slate-200/80 bg-white/90 shadow-xs backdrop-blur-xl dark:border-slate-800/90 dark:bg-slate-900/90 overflow-hidden">
+    <div className="glass-card relative flex flex-col min-h-[calc(100dvh-160px)] w-full rounded-[2rem] overflow-hidden">
       {/* Book Search & Attachment Modal (Allowed ONLY when navigated from Direct Menu) */}
       {showSearchModal && !isDirectFromBookDetail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-md">
-          <div className="w-full max-w-md space-y-4 rounded-3xl border border-slate-200/80 bg-white/95 p-5 shadow-2xl backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-900/95 animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#181445]/35 p-4 backdrop-blur-md">
+          <div className="glass-modal w-full max-w-md space-y-4 rounded-[2rem] p-6 animate-fade-in">
             <div className="flex items-center justify-between border-b border-slate-200/60 pb-3 dark:border-slate-800/60">
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <BookOpenIcon size={16} className="text-brand-600" />
@@ -320,7 +320,7 @@ export default function AiTutorView({ bookId: propBookId }: AiTutorViewProps) {
       )}
 
       {/* Top Workspace Header Banner */}
-      <div className="flex flex-col gap-3 bg-gradient-to-r from-brand-600 via-indigo-600 to-slate-900 px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass-hero rounded-none border-0 border-b border-white/20 flex flex-col gap-3 px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-amber-300 ring-1 ring-white/25 backdrop-blur-md">
             <SparklesIcon size={20} />
@@ -470,10 +470,10 @@ export default function AiTutorView({ bookId: propBookId }: AiTutorViewProps) {
       </div>
 
       {/* Integrated Bottom Input Dock */}
-      <div className="border-t border-slate-200/80 bg-slate-50/80 p-3 sm:p-4 dark:border-slate-800/80 dark:bg-slate-950/60">
+      <div className="glass-divider border-t bg-white/40 p-3 sm:p-4 backdrop-blur-xl dark:bg-white/5">
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white p-1.5 pl-4 shadow-sm transition-all focus-within:border-brand-500 dark:border-slate-800 dark:bg-slate-900"
+          className="glass-input flex items-center gap-2 rounded-full p-1.5 pl-4"
         >
           <input
             type="text"
@@ -484,13 +484,13 @@ export default function AiTutorView({ bookId: propBookId }: AiTutorViewProps) {
                 ? `Ask AI Tutor about "${selectedBook.title}"...`
                 : "Ask AI Tutor about your books, concepts, or summaries..."
             }
-            className="flex-1 bg-transparent py-2 text-xs sm:text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+            className="flex-1 bg-transparent py-2 text-xs sm:text-sm text-[#1E1B4B] outline-none placeholder:text-[#777587] dark:text-white dark:placeholder:text-slate-400"
           />
           <Button
             type="submit"
             size="sm"
             disabled={loading || !input.trim()}
-            className="rounded-xl px-5 py-2.5 text-xs font-extrabold shadow-xs"
+            className="rounded-full px-5 py-2.5 text-xs font-semibold"
           >
             Ask AI
           </Button>

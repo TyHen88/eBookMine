@@ -297,16 +297,16 @@ export default function GoogleTranslateModal({
   };
 
   // Theme Styles
-  let bgModal = "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-800 shadow-2xl";
-  let bgPanel = "bg-slate-50 dark:bg-slate-900/90 border-slate-200/90 dark:border-slate-800";
-  let bgTargetPanel = "bg-brand-50/40 dark:bg-slate-900/90 border-brand-200/60 dark:border-brand-900/60";
-  let borderDivider = "border-slate-200/80 dark:border-slate-800";
+  let bgModal = "glass-modal text-[#1E1B4B] dark:text-[#f3eeff]";
+  let bgPanel = "glass-subtle text-[#1E1B4B] dark:text-[#f3eeff]";
+  let bgTargetPanel = "glass-card text-[#1E1B4B] dark:text-[#f3eeff]";
+  let borderDivider = "glass-divider";
 
   if (theme === "dark") {
-    bgModal = "bg-slate-900 text-slate-100 border-slate-800 shadow-2xl";
-    bgPanel = "bg-slate-900/90 border-slate-800";
-    bgTargetPanel = "bg-slate-900/90 border-brand-900/60";
-    borderDivider = "border-slate-800";
+    bgModal = "bg-[#141134]/90 backdrop-blur-[28px] text-[#f3eeff] border-white/15 shadow-2xl";
+    bgPanel = "bg-white/6 border-white/12 text-[#f3eeff]";
+    bgTargetPanel = "bg-indigo-500/12 border-indigo-400/25 text-[#f3eeff]";
+    borderDivider = "border-white/12";
   } else if (theme === "sepia") {
     bgModal = "bg-[#f4e4c1] text-[#5c4b37] border-[#e2cf9f] shadow-2xl";
     bgPanel = "bg-[#ebd9b3]/50 border-[#e2cf9f]";
@@ -324,21 +324,21 @@ export default function GoogleTranslateModal({
     <div
       className={`relative w-full transition-all duration-300 flex flex-col font-khmer noto-sans-khmer ${
         isEmbed
-          ? "bg-transparent text-slate-900 dark:text-slate-100"
-          : `max-w-2xl max-h-[88vh] overflow-hidden rounded-2xl border ${bgModal} shadow-2xl`
+          ? "bg-transparent text-[#1E1B4B] dark:text-[#f3eeff]"
+          : `max-w-2xl max-h-[88vh] overflow-hidden rounded-[2rem] border ${bgModal}`
       }`}
     >
 
       {/* Top Header Bar */}
       {!isEmbed && (
-        <div className={`flex items-center justify-between px-3.5 py-2.5 border-b ${borderDivider}`}>
+        <div className={`flex items-center justify-between px-4 py-3 border-b ${borderDivider}`}>
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center p-1.5 rounded-xl bg-brand-500/10 dark:bg-brand-400/10">
+            <div className="flex items-center justify-center p-1.5 rounded-2xl bg-indigo-500/12 dark:bg-indigo-400/15">
               <GoogleTranslateLogo size={20} />
             </div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm sm:text-base font-bold tracking-tight whitespace-nowrap">eBookMine Translate</h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-[9px] font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 Neural AI
               </span>
@@ -348,7 +348,7 @@ export default function GoogleTranslateModal({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="p-1.5 rounded-full text-[#777587] hover:bg-indigo-500/10 dark:hover:bg-white/10 transition"
               title="Close modal"
             >
               <XIcon size={18} />
@@ -358,10 +358,10 @@ export default function GoogleTranslateModal({
       )}
 
       {/* Main Workspace */}
-      <div className={isEmbed ? "flex-1 space-y-4" : "p-3.5 flex-1 overflow-y-auto space-y-3"}>
+      <div className={isEmbed ? "flex-1 space-y-4" : "p-4 flex-1 overflow-y-auto space-y-3.5"}>
         <div className={isEmbed ? "grid grid-cols-1 lg:grid-cols-11 gap-3.5 items-stretch" : "space-y-3"}>
         {/* Top / Left Card: Original Text */}
-        <div className={`rounded-3xl ${isEmbed ? "lg:col-span-5 border border-slate-200/90 dark:border-slate-800/90 shadow-xs bg-white dark:bg-slate-900/90 min-h-[240px]" : `rounded-2xl border ${bgPanel} min-h-[150px]`} p-4 sm:p-5 flex flex-col justify-between transition-all`}>
+        <div className={`${isEmbed ? "glass-card rounded-[2rem] lg:col-span-5 min-h-[240px]" : `rounded-2xl border ${bgPanel} min-h-[150px]`} p-4 sm:p-5 flex flex-col justify-between transition-all`}>
 
           <div>
             {/* Header: Quick Tabs on Left, Language Dropdown Aligned to Right */}
@@ -483,7 +483,7 @@ export default function GoogleTranslateModal({
           </div>
           <button
             onClick={handleSwapLanguages}
-            className="relative z-10 flex items-center justify-center h-10 w-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-slate-800 shadow-md hover:scale-110 active:scale-95 text-brand-600 dark:text-brand-400 transition-all duration-300 ring-4 ring-slate-50 dark:ring-slate-950"
+            className="glass-card glass-card-hover relative z-10 flex items-center justify-center h-11 w-11 rounded-full text-[#4F46E5] dark:text-[#c3c0ff] active:scale-95"
             title="Swap Languages"
           >
             <div className="flex items-center justify-center" style={{ transform: `rotate(${swapRotate}deg)`, transition: "transform 0.4s ease" }}>
@@ -493,7 +493,7 @@ export default function GoogleTranslateModal({
         </div>
 
         {/* Bottom / Right Card: Translation */}
-        <div className={`rounded-3xl ${isEmbed ? "lg:col-span-5 border border-brand-500/25 dark:border-brand-800/40 shadow-xs bg-brand-50/25 dark:bg-slate-900/90 min-h-[240px]" : `rounded-2xl border ${bgTargetPanel} min-h-[150px]`} p-4 sm:p-5 flex flex-col justify-between transition-all`}>
+        <div className={`${isEmbed ? "glass-card rounded-[2rem] lg:col-span-5 min-h-[240px]" : `rounded-2xl border ${bgTargetPanel} min-h-[150px]`} p-4 sm:p-5 flex flex-col justify-between transition-all`}>
 
           <div>
             {/* Header: Quick Tabs on Left, Target Select Aligned Right */}
@@ -596,10 +596,10 @@ export default function GoogleTranslateModal({
             <button
               onClick={handleExplainAi}
               disabled={!sourceText || loadingAi}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white hover:from-brand-700 hover:to-indigo-700 text-[11px] font-bold shadow-md shadow-brand-500/20 transition active:scale-95 disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white font-label text-[11px] font-semibold shadow-md transition hover:-translate-y-0.5 active:scale-95 disabled:opacity-50"
               title="Generate deep AI explanation of translated text"
             >
-              <SparklesIcon size={14} className="text-amber-300" />
+              <SparklesIcon size={14} className="text-[#F59E0B]" />
               <span>{loadingAi ? "Analyzing..." : "Explain with AI"}</span>
             </button>
           </div>
@@ -728,7 +728,7 @@ export default function GoogleTranslateModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/60 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#181445]/35 backdrop-blur-md animate-fade-in">
       {mainContent}
     </div>
   );

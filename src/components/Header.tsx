@@ -73,10 +73,10 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 w-full border-b border-slate-200/70 bg-white/90 shadow-xs shadow-slate-900/5 backdrop-blur-xl transition-colors duration-200 dark:border-slate-800/80 dark:bg-slate-950/90"
+      className="sticky top-0 z-30 w-full border-b border-white/65 bg-white/68 shadow-[0_8px_28px_-10px_rgba(79,70,229,0.14)] backdrop-blur-[28px] saturate-[180%] transition-colors duration-200 dark:border-white/12 dark:bg-[#110e2e]/72 dark:shadow-[0_10px_32px_-10px_rgba(0,0,0,0.65)]"
       style={{ transform: "translateZ(0)", backfaceVisibility: "hidden" }}
     >
-      <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:pl-24 md:pr-10">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:pl-24 md:pr-8">
         {/* Brand Logo & Active Section Badge */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
@@ -84,32 +84,32 @@ export default function Header() {
             className="group flex items-center gap-3 transition-transform duration-300 active:scale-95"
             title="eBookMine — Read, Understand, Remember"
           >
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-500 to-indigo-400 text-white shadow-md shadow-brand-500/25 ring-1 ring-white/20 transition-all duration-300 group-hover:rotate-3 group-hover:scale-105">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#4F46E5] via-[#6366F1] to-[#7C3AED] text-white shadow-[0_8px_20px_-4px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] ring-1 ring-white/30 transition-all duration-300 group-hover:rotate-3 group-hover:scale-105">
               <LogoIcon size={20} />
               <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-slate-950" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#F59E0B] ring-2 ring-white dark:ring-[#110e2e]" />
               </span>
             </div>
 
             <div className="leading-tight min-w-0">
               <div className="flex items-center gap-2">
-                <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 bg-clip-text text-lg sm:text-xl font-black tracking-tight text-transparent dark:from-brand-300 dark:via-brand-400 dark:to-indigo-400">
+                <span className="bg-gradient-to-r from-[#3525cd] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-lg sm:text-xl font-extrabold tracking-tight text-transparent dark:from-[#c3c0ff] dark:via-[#818cf8] dark:to-[#d2bbff]">
                   eBookMine
                 </span>
-                <span className="hidden items-center gap-1 rounded-full border border-brand-200/60 bg-brand-50/90 px-2 py-0.5 text-[10px] font-bold text-brand-600 dark:border-brand-900/60 dark:bg-brand-950/70 dark:text-brand-300 sm:inline-flex">
-                  <SparklesIcon size={10} className="text-amber-500" />
+                <span className="hidden items-center gap-1 rounded-full border border-indigo-500/20 bg-white/70 px-2.5 py-0.5 font-label text-[10px] font-semibold text-[#4F46E5] shadow-xs backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-[#c3c0ff] sm:inline-flex">
+                  <SparklesIcon size={10} className="text-[#F59E0B]" />
                   <span>AI Workspace</span>
                 </span>
               </div>
-              <span className="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">
+              <span className="hidden text-[11px] font-medium text-[#464555] dark:text-slate-300 sm:block">
                 Personal eBook Library & Study Suite
               </span>
             </div>
           </Link>
 
           {/* Compact Mobile / Tablet Section Breadcrumb Pill */}
-          <span className="inline-flex lg:hidden items-center gap-1 rounded-lg bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800/90 dark:text-slate-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
+          <span className="glass-subtle inline-flex lg:hidden items-center gap-1.5 rounded-full px-2.5 py-0.5 font-label text-[10px] font-semibold text-[#1E1B4B] dark:text-slate-200">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
             <span>{activeSection}</span>
           </span>
         </div>
@@ -117,7 +117,7 @@ export default function Header() {
         {/* Center Inline Navigation Pill Bar (Desktop) */}
         <nav
           aria-label="Header Quick Navigation"
-          className="hidden lg:flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-100/75 p-1 dark:border-slate-800/90 dark:bg-slate-900/80"
+          className="glass-subtle hidden lg:flex items-center gap-1 rounded-full p-1"
         >
           {topNavItems.map((item) => {
             const Icon = item.icon;
@@ -126,27 +126,21 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={item.active ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label text-xs font-semibold transition-all duration-200 ${
                   item.active
-                    ? "bg-white text-brand-600 shadow-xs ring-1 ring-slate-200/70 dark:bg-slate-800 dark:text-white dark:ring-slate-700/80"
-                    : "text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-200"
+                    ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                    : "text-[#464555] hover:bg-white/60 hover:text-[#1E1B4B] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
                 }`}
               >
                 <Icon
                   size={14}
                   className={
                     item.active
-                      ? "text-brand-600 dark:text-brand-400"
-                      : "text-slate-400 dark:text-slate-500"
+                      ? "text-white"
+                      : "text-[#777587] dark:text-slate-400"
                   }
                 />
                 <span>{item.label}</span>
-                {item.active && (
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-brand-500 dark:bg-brand-400"
-                  />
-                )}
               </Link>
             );
           })}
@@ -155,7 +149,7 @@ export default function Header() {
         {/* User Auth / Profile & Quick Admin Badge */}
         <div className="flex items-center gap-2 shrink-0">
           {isAuthenticated ? (
-            <div className="flex items-center gap-2 rounded-full border border-slate-200/85 bg-slate-50/90 p-1 pl-1.5 pr-2 shadow-xs backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-900/90">
+            <div className="glass-subtle flex items-center gap-2 rounded-full p-1 pl-1.5 pr-2">
               <Link
                 href="/profile"
                 aria-current={pathname === "/profile" ? "page" : undefined}
@@ -167,18 +161,18 @@ export default function Header() {
                   <img
                     src={session.user.image}
                     alt={userName}
-                    className="h-8 w-8 rounded-full object-cover ring-2 ring-brand-500/40 shadow-xs transition-transform duration-300 group-hover/user:scale-105"
+                    className="h-8 w-8 rounded-full object-cover ring-2 ring-[#4F46E5]/40 shadow-xs transition-transform duration-300 group-hover/user:scale-105"
                   />
                 ) : (
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-brand-600 to-indigo-500 text-xs font-bold text-white shadow-xs transition-transform duration-300 group-hover/user:scale-105">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#4F46E5] to-[#7C3AED] text-xs font-bold text-white shadow-xs transition-transform duration-300 group-hover/user:scale-105">
                     {userName[0]?.toUpperCase()}
                   </div>
                 )}
                 <div className="hidden flex-col sm:flex">
-                  <span className="max-w-[115px] truncate text-xs font-bold text-slate-800 transition-colors group-hover/user:text-brand-600 dark:text-slate-100 dark:group-hover/user:text-brand-300">
+                  <span className="max-w-[115px] truncate text-xs font-bold text-[#1E1B4B] transition-colors group-hover/user:text-[#4F46E5] dark:text-slate-100 dark:group-hover/user:text-[#c3c0ff]">
                     {userName}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span className="inline-flex items-center gap-1 font-label text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     Profile & Favs
                   </span>
@@ -187,7 +181,7 @@ export default function Header() {
 
               {isOwner && (
                 <>
-                  <div className="hidden sm:block h-4 w-px bg-slate-200 dark:bg-slate-800" />
+                  <div className="hidden sm:block h-4 w-px bg-[#1E1B4B]/10 dark:bg-white/10" />
                   <Link
                     href="/admin"
                     aria-current={pathname === "/admin" ? "page" : undefined}
@@ -195,8 +189,8 @@ export default function Header() {
                     aria-label="Admin Control Center"
                     className={`hidden sm:flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
                       pathname === "/admin"
-                        ? "bg-brand-600 text-white"
-                        : "text-slate-500 hover:bg-brand-50 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-brand-950/60 dark:hover:text-brand-300"
+                        ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                        : "text-[#464555] hover:bg-white/70 hover:text-[#4F46E5] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-[#c3c0ff]"
                     }`}
                   >
                     <SettingsIcon size={15} />
@@ -204,12 +198,12 @@ export default function Header() {
                 </>
               )}
 
-              <div className="h-4 w-px bg-slate-200 dark:bg-slate-800" />
+              <div className="h-4 w-px bg-[#1E1B4B]/10 dark:bg-white/10" />
 
               <button
                 type="button"
                 onClick={() => signOut()}
-                className="group flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-950/50 dark:hover:text-red-400"
+                className="group flex h-7 w-7 items-center justify-center rounded-full text-[#464555] transition-colors hover:bg-red-500/15 hover:text-red-600 dark:text-slate-300 dark:hover:bg-red-500/20 dark:hover:text-red-400"
                 title="Sign out"
                 aria-label="Sign out"
               >
@@ -222,7 +216,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-brand-500/25 ring-1 ring-white/20 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-brand-500/40 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-4 py-2 font-label text-xs font-semibold text-white shadow-[0_8px_22px_-6px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_26px_-6px_rgba(79,70,229,0.6)] active:scale-95"
             >
               <UserIcon size={14} />
               <span>Sign In</span>

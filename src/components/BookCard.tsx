@@ -91,13 +91,11 @@ export default function BookCard({
       <div
         ref={rootRef}
         style={staggerStyle}
-        className={`${staggerClass} group relative flex items-center gap-3 sm:gap-4 rounded-2xl border bg-white/90 p-3 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:bg-slate-900/80 ${
-          selected
-            ? "border-brand-500 ring-2 ring-brand-500"
-            : "border-slate-200/80 hover:border-brand-300 dark:border-slate-800 dark:hover:border-brand-700"
+        className={`${staggerClass} glass-card glass-card-hover group relative flex items-center gap-3 sm:gap-4 rounded-[2rem] p-3.5 ${
+          selected ? "ring-2 ring-[#4F46E5]" : ""
         }`}
       >
-        <Link href={`/book/${book.id}`} className="shrink-0 overflow-hidden rounded-xl" {...wrapProps}>
+        <Link href={`/book/${book.id}`} className="shrink-0 overflow-hidden rounded-2xl" {...wrapProps}>
           <Cover
             book={book}
             apiBase={apiBase}
@@ -109,24 +107,24 @@ export default function BookCard({
           <div className="min-w-0 flex-1 pr-2">
             <div className="flex items-center gap-2">
               <Link href={`/book/${book.id}`} className="min-w-0 flex-1" {...wrapProps}>
-                <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-slate-900 transition-colors group-hover:text-brand-600 dark:text-slate-100 dark:group-hover:text-brand-400">
+                <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-[#1E1B4B] transition-colors group-hover:text-[#4F46E5] dark:text-white dark:group-hover:text-[#c3c0ff]">
                   {book.title}
                 </h3>
               </Link>
               {isCompleted && (
-                <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+                <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 font-label text-[10px] font-semibold text-emerald-700 dark:bg-emerald-400/18 dark:text-emerald-300">
                   <CheckIcon size={10} /> Completed
                 </span>
               )}
             </div>
             {authorLabel(book.author) && (
-              <p className="truncate text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="truncate text-[11px] sm:text-xs text-[#464555] dark:text-slate-300 mt-0.5">
                 {book.author}
               </p>
             )}
-            <div className="mt-1 flex flex-wrap items-center gap-1.5">
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
               {book.language === "km" && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 font-label text-[10px] font-semibold text-emerald-700 dark:bg-emerald-400/18 dark:text-emerald-300">
                   🇰🇭 Khmer
                 </span>
               )}
@@ -134,7 +132,7 @@ export default function BookCard({
                 <Chip tone="neutral">{book.category}</Chip>
               )}
               {isReading && (
-                <span className="text-[10px] sm:text-[11px] font-semibold text-brand-600 dark:text-brand-400">
+                <span className="font-label text-[10px] sm:text-[11px] font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">
                   Page {book.lastPage} / {book.pageCount || "—"} ({pct}%)
                 </span>
               )}
@@ -155,8 +153,8 @@ export default function BookCard({
             {!readOnly && (
               <button
                 onClick={() => onToggleFavorite(book)}
-                className={`flex h-8 w-8 items-center justify-center rounded-full transition-transform ${
-                  book.favorite ? "text-amber-400" : "text-slate-400 hover:text-amber-400"
+                className={`flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110 ${
+                  book.favorite ? "text-[#F59E0B]" : "text-[#777587] hover:text-[#F59E0B]"
                 }`}
               >
                 <StarIcon size={16} filled={book.favorite} />
@@ -172,10 +170,8 @@ export default function BookCard({
     <div
       ref={rootRef}
       style={staggerStyle}
-      className={`${staggerClass} group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl border bg-white/90 shadow-xs backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:shadow-brand-500/10 dark:bg-slate-900/80 ${
-        selected
-          ? "border-brand-500 ring-2 ring-brand-500"
-          : "border-slate-200/80 hover:border-brand-300 dark:border-slate-800 dark:hover:border-brand-700"
+      className={`${staggerClass} glass-card glass-card-hover group relative flex flex-col overflow-hidden rounded-[1.5rem] ${
+        selected ? "ring-2 ring-[#4F46E5]" : ""
       }`}
     >
       <Link
@@ -193,15 +189,15 @@ export default function BookCard({
 
         {/* State Badges */}
         {isCompleted && (
-          <div className="absolute left-1.5 top-1.5 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[9px] font-bold text-white shadow-xs backdrop-blur-sm flex items-center gap-1">
+          <div className="absolute left-2 top-2 rounded-full bg-emerald-600/90 px-2.5 py-0.5 font-label text-[9px] font-semibold text-white shadow-xs backdrop-blur-md flex items-center gap-1">
             <CheckIcon size={10} /> Completed
           </div>
         )}
 
         {pct > 0 && (
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-slate-900/20 backdrop-blur-sm">
+          <div className="absolute inset-x-0 bottom-0 h-1.5 bg-[#181445]/25 backdrop-blur-sm">
             <div
-              className="h-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-500"
+              className="h-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] transition-all duration-500"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -214,22 +210,22 @@ export default function BookCard({
             e.preventDefault();
             onToggleFavorite(book);
           }}
-          className={`absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 shadow-xs backdrop-blur-sm transition-transform hover:scale-110 dark:bg-slate-900/90 ${
-            book.favorite ? "text-amber-400" : "text-slate-400 hover:text-amber-400"
+          className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full border border-white/60 bg-white/75 shadow-sm backdrop-blur-md transition-transform hover:scale-110 dark:border-white/15 dark:bg-[#181445]/75 ${
+            book.favorite ? "text-[#F59E0B]" : "text-[#777587] hover:text-[#F59E0B] dark:text-slate-300"
           }`}
         >
           <StarIcon size={13} filled={book.favorite} />
         </button>
       )}
 
-      <div className="flex flex-1 flex-col p-2 sm:p-2.5">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-3">
         <Link href={`/book/${book.id}`} {...wrapProps}>
-          <h3 className="line-clamp-1 text-[11px] sm:text-xs font-bold text-slate-900 transition-colors group-hover:text-brand-600 dark:text-slate-100 dark:group-hover:text-brand-400 break-words">
+          <h3 className="line-clamp-1 text-xs font-bold text-[#1E1B4B] transition-colors group-hover:text-[#4F46E5] dark:text-white dark:group-hover:text-[#c3c0ff] break-words">
             {book.title}
           </h3>
         </Link>
         {authorLabel(book.author) && (
-          <p className="mt-0.5 truncate text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 truncate text-[10px] text-[#464555] dark:text-slate-300">
             {book.author}
           </p>
         )}
@@ -237,7 +233,7 @@ export default function BookCard({
         <div className="mt-1.5 flex items-center justify-between gap-1">
           <div className="flex items-center gap-1 flex-wrap min-w-0">
             {book.language === "km" && (
-              <span className="shrink-0 inline-flex items-center rounded bg-emerald-50 px-1 py-0.2 text-[8px] font-extrabold text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">
+              <span className="shrink-0 inline-flex items-center rounded-full bg-emerald-500/12 px-1.5 py-0.2 font-label text-[9px] font-semibold text-emerald-700 dark:bg-emerald-400/18 dark:text-emerald-300">
                 🇰🇭 KM
               </span>
             )}
@@ -247,21 +243,21 @@ export default function BookCard({
           </div>
 
           {isReading && (
-            <span className="text-[9px] sm:text-[10px] font-bold tabular-nums text-brand-600 dark:text-brand-400 shrink-0">
+            <span className="font-label text-[10px] font-semibold tabular-nums text-[#4F46E5] dark:text-[#c3c0ff] shrink-0">
               {pct}%
             </span>
           )}
         </div>
 
-        <div className="mt-auto flex items-center gap-1 pt-2">
+        <div className="mt-auto flex items-center gap-1 pt-2.5">
           <Link
             href={`/read/${book.id}`}
             onMouseEnter={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
             onTouchStart={() => prefetchPdf(`${apiBase}/${book.id}/file`)}
-            className={`flex w-full items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all active:scale-[0.98] ${
+            className={`flex w-full items-center justify-center gap-1 rounded-full px-3 py-1.5 font-label text-[11px] font-semibold transition-all active:scale-[0.98] ${
               isReading
-                ? "bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-xs hover:shadow-sm"
-                : "border border-slate-200/90 bg-slate-50/80 text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-200 dark:hover:border-brand-700 dark:hover:bg-brand-900/40"
+                ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-[0_6px_16px_-4px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] hover:shadow-md"
+                : "glass-subtle text-[#1E1B4B] hover:bg-white/85 hover:text-[#4F46E5] dark:text-slate-200 dark:hover:bg-white/15 dark:hover:text-white"
             }`}
           >
             <BookOpenIcon size={12} className="shrink-0" />
@@ -285,18 +281,32 @@ function Cover({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const src = book.cover ?? `${apiBase}/${book.id}/thumb`;
 
   if (!failed) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={src}
-        alt={book.title}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className={`bg-slate-100 object-cover dark:bg-slate-800 ${className ?? ""}`}
-      />
+      <div
+        className={`relative overflow-hidden bg-gradient-to-br from-indigo-500/[0.09] via-violet-500/[0.06] to-white/40 dark:from-indigo-400/[0.14] dark:via-violet-400/[0.08] dark:to-white/[0.03] ${className ?? ""}`}
+      >
+        {!loaded && (
+          <div
+            aria-hidden="true"
+            className="glass-shimmer absolute inset-0"
+          />
+        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={book.title}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+          className={`h-full w-full object-cover transition-opacity duration-300 ${
+            loaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      </div>
     );
   }
 

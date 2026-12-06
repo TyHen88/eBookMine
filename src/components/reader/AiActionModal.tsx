@@ -256,10 +256,10 @@ export default function AiActionModal({
 
   // Card Theme Styling
   const cardBg = isDark
-    ? "bg-slate-900/95 border-slate-700/80 text-white shadow-slate-950/70"
+    ? "bg-[#141134]/88 border-white/18 text-white shadow-black/80"
     : isSepia
     ? "bg-[#f4ecd8]/95 border-[#d8cdb4] text-[#433422] shadow-[#6c593f]/25"
-    : "bg-white/95 border-slate-200/90 text-slate-900 shadow-slate-900/20";
+    : "bg-white/82 border-white/75 text-[#1E1B4B] shadow-[0_24px_56px_-12px_rgba(79,70,229,0.24)]";
 
   const footerBorder = isDark
     ? "border-slate-800"

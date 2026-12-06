@@ -120,7 +120,7 @@ export default function SelectionHUD({
         left: `${coords.left}px`,
         transform: coords.placeBelow ? "translate(-50%, 0)" : "translate(-50%, -100%)",
       }}
-      className="fixed z-50 flex max-w-[96vw] items-center gap-0.5 sm:gap-1 overflow-x-auto rounded-2xl border border-slate-700/80 bg-slate-900/95 p-1 sm:p-1.5 text-white shadow-2xl backdrop-blur-xl animate-scaleUp select-none scrollbar-none"
+      className="fixed z-50 flex max-w-[96vw] items-center gap-0.5 sm:gap-1 overflow-x-auto rounded-full border border-white/22 bg-[#141134]/86 p-1 sm:p-1.5 text-white shadow-[0_18px_44px_-8px_rgba(15,0,105,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-[28px] saturate-[180%] animate-scaleUp select-none scrollbar-none"
     >
       {/* Ask AI in Drawer */}
       <button

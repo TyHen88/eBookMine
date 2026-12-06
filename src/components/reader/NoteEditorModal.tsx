@@ -102,10 +102,10 @@ export default function NoteEditorModal({
   const isSepia = theme === "sepia";
 
   const modalBg = isDark
-    ? "bg-slate-900 border-slate-800 text-white shadow-2xl shadow-black/80"
+    ? "bg-[#141134]/88 border-white/16 text-white shadow-2xl shadow-black/80"
     : isSepia
     ? "bg-[#fbf7ee] border-[#dfd6c0] text-[#3e2e1e] shadow-2xl shadow-amber-950/20"
-    : "bg-white border-slate-200 text-slate-900 shadow-2xl shadow-slate-900/20";
+    : "bg-white/86 border-white/78 text-[#1E1B4B] shadow-[0_28px_64px_-14px_rgba(30,27,75,0.28)]";
 
   const quoteBg = isDark
     ? "bg-slate-800/80 border-l-brand-400 text-slate-300"

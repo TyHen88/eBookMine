@@ -24,18 +24,58 @@ const config: Config = {
           900: "#312e81",
           950: "#1e1b4b",
         },
+        surface: {
+          DEFAULT: "#fcf8ff",
+          dim: "#dad6ff",
+          bright: "#fcf8ff",
+          "container-lowest": "#ffffff",
+          "container-low": "#f6f2ff",
+          container: "#efebff",
+          "container-high": "#e9e5ff",
+          "container-highest": "#e3dfff",
+          variant: "#e3dfff",
+        },
+        ink: {
+          DEFAULT: "#1e1b4b",
+          deep: "#181445",
+          variant: "#464555",
+          muted: "#777587",
+        },
+        "violet-accent": {
+          DEFAULT: "#7c3aed",
+          deep: "#712ae2",
+          container: "#8a4cfc",
+          fixed: "#eaddff",
+        },
+        "amber-accent": {
+          DEFAULT: "#f59e0b",
+          deep: "#684000",
+          fixed: "#ffddb8",
+        },
+        outline: {
+          DEFAULT: "#777587",
+          variant: "#c7c4d8",
+        },
       },
       fontFamily: {
         sans: [
+          "var(--font-jakarta)",
+          '"Plus Jakarta Sans"',
           '"Noto Sans Khmer"',
           "var(--font-noto-khmer)",
-          "var(--font-inter)",
           '"Kantumruy Pro"',
           "var(--font-khmer)",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
-          "Roboto",
+          "system-ui",
+          "sans-serif",
+        ],
+        label: [
+          "var(--font-inter)",
+          "Inter",
+          '"Noto Sans Khmer"',
+          "var(--font-noto-khmer)",
           "system-ui",
           "sans-serif",
         ],
@@ -48,6 +88,22 @@ const config: Config = {
           "Siemreap",
           "sans-serif",
         ],
+      },
+      borderRadius: {
+        glass: "2rem",
+        "glass-sm": "1rem",
+        "glass-md": "1.5rem",
+        "glass-xl": "3rem",
+      },
+      boxShadow: {
+        glass:
+          "0 12px 32px -8px rgba(79, 70, 229, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.85)",
+        "glass-hover":
+          "0 18px 40px -10px rgba(79, 70, 229, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.95)",
+        "glass-dock":
+          "0 16px 40px -8px rgba(79, 70, 229, 0.20), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)",
+        "glass-hero":
+          "0 22px 48px -12px rgba(79, 70, 229, 0.34), inset 0 1px 0 0 rgba(255, 255, 255, 0.38)",
       },
       // Motion system — reusable, GPU-friendly animations used across the UI.
       // All entrance animations use `both` so the element stays hidden until it

@@ -182,23 +182,23 @@ export default function AiAssistantDrawer({
     <>
       {/* Mobile Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs md:hidden animate-fadeIn"
+        className="fixed inset-0 z-40 bg-[#181445]/35 backdrop-blur-md md:hidden animate-fadeIn"
         onClick={onClose}
       />
 
       <aside
-        className="fixed inset-y-0 right-0 z-50 flex h-full w-full sm:w-96 md:relative md:inset-auto md:z-30 md:w-80 lg:w-96 flex-col border-l border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/95 transition-all animate-slideLeft"
+        className="fixed inset-y-0 right-0 z-50 flex h-full w-full sm:w-96 md:relative md:inset-auto md:z-30 md:w-80 lg:w-96 flex-col border-l border-white/60 bg-white/75 shadow-[-12px_0_36px_-10px_rgba(79,70,229,0.16)] backdrop-blur-[28px] saturate-[180%] dark:border-white/14 dark:bg-[#141134]/82 transition-all animate-slideLeft"
       >
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-100 p-3.5 dark:border-slate-800">
+      <div className="glass-divider flex items-center justify-between border-b p-3.5">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white shadow-sm shadow-brand-500/25">
+          <div className="flex h-8 w-8 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#4F46E5] to-[#7C3AED] text-white shadow-sm">
             <SparklesIcon size={16} />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <h3 className="text-xs font-bold text-[#1E1B4B] dark:text-white flex items-center gap-1.5">
               <span>AI Assistant</span>
-              <span className="rounded-full bg-brand-50 px-1.5 py-0.5 text-[9px] font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+              <span className="rounded-full bg-indigo-500/12 px-2 py-0.5 font-label text-[9px] font-semibold text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
                 P.{currentPage}
               </span>
             </h3>

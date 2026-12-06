@@ -244,12 +244,12 @@ export default function Dashboard() {
       )}
 
       {/* Hero Greeting & Momentum Workspace Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-brand-600 via-indigo-600 to-slate-900 p-5 sm:p-7 text-white shadow-xl shadow-brand-600/15 dark:border-brand-500/25">
+      <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-8 text-white">
         {/* Decorative ambient light & mesh accents */}
-        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-brand-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
               "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)",
@@ -261,20 +261,20 @@ export default function Dashboard() {
           {/* Left Column: Greeting, Value Prop & Primary Actions */}
           <div className="lg:col-span-7 xl:col-span-8 space-y-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
-                <SparklesIcon size={12} className="text-amber-300" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold text-white backdrop-blur-md">
+                <SparklesIcon size={12} className="text-[#F59E0B]" />
                 <span>
                   {isAuthenticated
                     ? `Welcome back, ${userName}!`
                     : "Welcome to eBookMine Library"}
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-950/30 px-2.5 py-1 text-[11px] font-medium text-brand-100 ring-1 ring-white/10 backdrop-blur-md">
-                <ClockIcon size={11} className="text-brand-200" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-medium text-[#dad7ff] backdrop-blur-md">
+                <ClockIcon size={11} className="text-[#c3c0ff]" />
                 <span>{formattedToday}</span>
               </span>
               {booksReading > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 ring-1 ring-emerald-300/30">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-emerald-400/20 px-2.5 py-1 font-label text-xs font-semibold text-emerald-100 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
                   {booksReading} {booksReading === 1 ? "Book" : "Books"} Active
                 </span>
@@ -282,12 +282,12 @@ export default function Dashboard() {
             </div>
 
             <div>
-              <h1 className="font-black tracking-tight text-white [font-size:clamp(1.35rem,1.05rem+1.3vw,2.1rem)] leading-tight">
+              <h1 className="font-extrabold tracking-[-0.025em] text-white text-[30px] leading-[36px] sm:text-[38px] sm:leading-[44px] lg:text-[42px] lg:leading-[50px]">
                 {isAuthenticated
                   ? "Keep Up Your Reading Momentum"
                   : "Read, Understand & Master Any PDF"}
               </h1>
-              <p className="mt-1.5 max-w-2xl text-xs sm:text-sm text-brand-100/90 leading-relaxed">
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#e2dfff] leading-relaxed">
                 {isAuthenticated
                   ? "Track daily reading targets, review AI-generated flashcards, and build consistent study streaks across your personal library."
                   : "Sign in to sync your personal eBook library, save reading progress across devices, and study with AI RAG tools."}
@@ -298,7 +298,7 @@ export default function Dashboard() {
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <Link
                 href="/library"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs sm:text-sm font-bold text-brand-700 shadow-md shadow-slate-950/15 transition-all hover:bg-brand-50 hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all hover:bg-[#eef2ff] hover:-translate-y-0.5 active:scale-95"
               >
                 <BookOpenIcon size={15} />
                 <span>Open Library</span>
@@ -307,7 +307,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={handleOpenSetGoal}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2 text-xs sm:text-sm font-bold text-white ring-1 ring-white/30 backdrop-blur-md transition-all hover:bg-white/25 hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/20 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:bg-white/30 hover:-translate-y-0.5 active:scale-95"
               >
                 <PlusIcon size={15} />
                 <span>Set Goal</span>
@@ -316,9 +316,9 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent("open-ai-bot"))}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950/35 px-3.5 py-2 text-xs sm:text-sm font-semibold text-brand-100 ring-1 ring-white/15 backdrop-blur-md transition-all hover:bg-slate-950/50 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
               >
-                <SparklesIcon size={14} className="text-amber-300" />
+                <SparklesIcon size={14} className="text-[#F59E0B]" />
                 <span>Summon AI Bot</span>
               </button>
             </div>
@@ -327,13 +327,13 @@ export default function Dashboard() {
           {/* Right Column: Quick Resume Spotlight Card */}
           <div className="lg:col-span-5 xl:col-span-4">
             {topContinue ? (
-              <div className="rounded-2xl border border-white/20 bg-slate-950/35 p-3.5 sm:p-4 backdrop-blur-xl shadow-lg">
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-200">
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+              <div className="glass-hero-inner rounded-2xl p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wider text-[#e2dfff]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
                     Jump Back In
                   </span>
-                  <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                  <span className="rounded-full bg-white/18 px-2.5 py-0.5 font-label text-[11px] font-semibold text-white">
                     {topContinue.progress.progressPercentage}% Complete
                   </span>
                 </div>
@@ -343,22 +343,22 @@ export default function Dashboard() {
                     bookId={topContinue.book.id}
                     cover={topContinue.book.cover}
                     title={topContinue.book.title}
-                    className="h-16 w-12 sm:h-20 sm:w-14 shrink-0 rounded-lg shadow-md ring-1 ring-white/25"
+                    className="h-16 w-12 sm:h-20 sm:w-14 shrink-0 rounded-xl shadow-md ring-1 ring-white/30"
                   />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-xs sm:text-sm font-bold text-white">
+                    <h2 className="truncate text-sm font-bold text-white">
                       {topContinue.book.title}
                     </h2>
-                    <p className="truncate text-[11px] text-brand-200/85 mt-0.5">
+                    <p className="truncate text-xs text-[#dad7ff] mt-0.5">
                       {topContinue.book.author || "Personal Library"}
                     </p>
-                    <p className="mt-1 text-[11px] font-medium text-white/90">
+                    <p className="mt-1 text-xs font-medium text-white/95">
                       Page {topContinue.progress.currentPage} of{" "}
                       {topContinue.progress.totalPages}
                     </p>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-amber-300 via-brand-300 to-white transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#c3c0ff] to-white transition-all duration-500"
                         style={{
                           width: `${Math.max(
                             4,
@@ -370,10 +370,10 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-white/10">
+                <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-white/18">
                   <Link
                     href={`/book/${topContinue.book.id}`}
-                    className="text-[11px] font-semibold text-brand-200 hover:text-white transition-colors"
+                    className="font-label text-xs font-semibold text-[#e2dfff] hover:text-white transition-colors"
                   >
                     Book Details & AI
                   </Link>
@@ -385,7 +385,7 @@ export default function Dashboard() {
                     onTouchStart={() =>
                       prefetchPdf(`/api/books/${topContinue.book.id}/file`)
                     }
-                    className="inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-[11px] font-bold text-brand-700 shadow-xs transition-all hover:bg-brand-50 active:scale-95"
+                    className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-label text-xs font-semibold text-[#4F46E5] shadow-sm transition-all hover:bg-[#eef2ff] active:scale-95"
                   >
                     <span>Resume Reading</span>
                     <ChevronRightIcon size={13} />
@@ -393,25 +393,25 @@ export default function Dashboard() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-white/15 bg-slate-950/30 p-4 backdrop-blur-xl">
+              <div className="glass-hero-inner rounded-2xl p-4 sm:p-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-amber-300 ring-1 ring-white/20">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/18 text-[#F59E0B] ring-1 ring-white/25">
                     <BookOpenIcon size={20} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-xs sm:text-sm font-bold text-white">
+                    <h2 className="text-sm font-bold text-white">
                       Ready for Your Next Chapter?
                     </h2>
-                    <p className="mt-0.5 text-[11px] text-brand-100/85">
+                    <p className="mt-0.5 text-xs text-[#e2dfff]">
                       Open any book in your library to track pages, highlights, and AI notes automatically.
                     </p>
                   </div>
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-brand-100">
+                <div className="mt-3.5 flex items-center justify-between border-t border-white/18 pt-3 font-label text-xs text-[#e2dfff]">
                   <span>Daily Target: {goalTargetVal} pages</span>
                   <Link
                     href="/library"
-                    className="font-bold text-white hover:underline inline-flex items-center gap-1"
+                    className="font-semibold text-white hover:underline inline-flex items-center gap-1"
                   >
                     <span>Browse Books</span>
                     <ChevronRightIcon size={12} />
@@ -425,17 +425,17 @@ export default function Dashboard() {
 
       {/* Guest Mode Onboarding & Showcase Banner */}
       {!isAuthenticated && (
-        <div className="rounded-2xl border border-amber-300/60 bg-gradient-to-r from-amber-50/90 via-white to-brand-50/50 p-4 shadow-xs dark:border-amber-500/20 dark:from-slate-900 dark:via-slate-900 dark:to-brand-950/30">
+        <div className="glass-card rounded-[2rem] p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600 dark:bg-amber-950/80 dark:text-amber-300 shrink-0 ring-1 ring-amber-400/30">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/18 text-[#F59E0B] shrink-0 ring-1 ring-amber-400/35">
                 <InfoIcon size={18} />
               </div>
               <div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-bold text-[#1E1B4B] dark:text-white">
                   Unlock Full AI Study Features & Cloud Library Sync
                 </h3>
-                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-xs text-[#464555] dark:text-slate-300">
                   Sign in to save highlights, personal notes, chapter quiz scores, and daily streaks.
                 </p>
               </div>
@@ -443,7 +443,7 @@ export default function Dashboard() {
             <Button
               size="sm"
               onClick={() => setShowAuthModal(true)}
-              className="py-2 px-4 text-xs shrink-0"
+              className="py-2 px-5 text-xs shrink-0"
             >
               Sign In Now
             </Button>
@@ -503,20 +503,20 @@ export default function Dashboard() {
       {/* Main Analytics Grid: Daily Goal Progress (4 cols) & Weekly Reading Activity (8 cols) */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Active Reading Goal Card */}
-        <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs dark:border-slate-800/90 dark:bg-slate-900/90 lg:col-span-4">
+        <div className="glass-card flex flex-col justify-between rounded-[2rem] p-5 sm:p-6 lg:col-span-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1E1B4B] dark:text-white">
                 Daily Goal Progress
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#464555] dark:text-slate-300">
                 Your daily page reading target
               </p>
             </div>
             <button
               type="button"
               onClick={handleOpenSetGoal}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-brand-600 transition-colors hover:bg-brand-50 dark:border-slate-800 dark:bg-slate-800/70 dark:text-brand-300 dark:hover:bg-slate-800"
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-[11px] font-semibold text-[#4F46E5] transition-all hover:bg-white/80 dark:text-[#c3c0ff] dark:hover:bg-white/15"
             >
               <SlidersIcon size={12} />
               <span>Configure</span>
@@ -535,13 +535,13 @@ export default function Dashboard() {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#6366f1" />
-                    <stop offset="50%" stopColor="#818cf8" />
-                    <stop offset="100%" stopColor="#38bdf8" />
+                    <stop offset="0%" stopColor="#4F46E5" />
+                    <stop offset="55%" stopColor="#7C3AED" />
+                    <stop offset="100%" stopColor="#F59E0B" />
                   </linearGradient>
                 </defs>
                 <path
-                  className="text-slate-100 dark:text-slate-800/90"
+                  className="text-indigo-500/12 dark:text-white/10"
                   strokeWidth="3.2"
                   stroke="currentColor"
                   fill="none"
@@ -558,20 +558,20 @@ export default function Dashboard() {
                 />
               </svg>
               <div className="absolute flex flex-col items-center">
-                <span className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+                <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
                   {goalPct}%
                 </span>
-                <span className="mt-0.5 rounded-full bg-brand-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-brand-600 dark:bg-brand-950/80 dark:text-brand-300">
+                <span className="mt-0.5 rounded-full bg-indigo-500/12 px-2.5 py-0.5 font-label text-[10px] font-semibold uppercase tracking-wider text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
                   {goalPct >= 100 ? "Completed" : "Goal"}
                 </span>
               </div>
             </div>
 
-            <p className="mt-3 text-sm font-bold text-slate-900 dark:text-slate-100">
+            <p className="mt-3 text-sm font-bold text-[#1E1B4B] dark:text-white">
               {goalCurrentVal.toLocaleString()} / {goalTargetVal.toLocaleString()}{" "}
               Pages Today
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[#464555] dark:text-slate-300">
               {goalPct >= 100
                 ? "Daily reading goal achieved! Great job!"
                 : `${goalRemaining.toLocaleString()} more ${
@@ -581,20 +581,20 @@ export default function Dashboard() {
           </div>
 
           {/* Goal Breakdown Footer */}
-          <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-            <div className="rounded-xl bg-slate-50/90 px-3 py-2 dark:bg-slate-800/50">
-              <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-400">
+          <div className="glass-divider grid grid-cols-2 gap-2.5 pt-3.5 border-t">
+            <div className="glass-subtle rounded-2xl px-3.5 py-2.5">
+              <span className="block font-label text-[10px] font-semibold text-[#777587] dark:text-slate-400">
                 Daily Target
               </span>
-              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+              <span className="text-xs font-extrabold text-[#1E1B4B] dark:text-white">
                 {goalTargetVal.toLocaleString()} pages
               </span>
             </div>
-            <div className="rounded-xl bg-slate-50/90 px-3 py-2 dark:bg-slate-800/50">
-              <span className="block text-[10px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="glass-subtle rounded-2xl px-3.5 py-2.5">
+              <span className="block font-label text-[10px] font-semibold text-[#777587] dark:text-slate-400">
                 Remaining
               </span>
-              <span className="text-xs font-extrabold text-brand-600 dark:text-brand-400">
+              <span className="text-xs font-extrabold text-[#4F46E5] dark:text-[#c3c0ff]">
                 {goalRemaining === 0
                   ? "Done!"
                   : `${goalRemaining.toLocaleString()} pages`}
@@ -604,42 +604,42 @@ export default function Dashboard() {
         </div>
 
         {/* Weekly Reading Activity Bar Chart */}
-        <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs dark:border-slate-800/90 dark:bg-slate-900/90 lg:col-span-8">
+        <div className="glass-card flex flex-col justify-between rounded-[2rem] p-5 sm:p-6 lg:col-span-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white">
+                <h2 className="text-base sm:text-lg font-bold tracking-tight text-[#1E1B4B] dark:text-white">
                   Weekly Reading Activity
                 </h2>
-                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[10px] font-bold text-brand-600 dark:bg-brand-950/90 dark:text-brand-300 border border-brand-200/50 dark:border-brand-800/50">
+                <span className="rounded-full bg-indigo-500/12 px-2.5 py-0.5 font-label text-[10px] font-semibold text-[#4F46E5] ring-1 ring-indigo-500/20 dark:bg-indigo-400/15 dark:text-[#c3c0ff] dark:ring-indigo-300/25">
                   This Week
                 </span>
               </div>
-              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-[#464555] dark:text-slate-300">
                 Pages read each day from Monday to Sunday
               </p>
             </div>
 
             {/* Weekly Summary Pills */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-1.5 dark:border-slate-800 dark:bg-slate-800/60">
-                <span className="block text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="glass-subtle rounded-2xl px-3 py-1.5">
+                <span className="block font-label text-[9px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Week Total
                 </span>
-                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="text-xs font-extrabold text-[#1E1B4B] dark:text-white">
                   {weeklyTotalPages.toLocaleString()} pages
                 </span>
               </div>
-              <div className="rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-1.5 dark:border-slate-800 dark:bg-slate-800/60">
-                <span className="block text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="glass-subtle rounded-2xl px-3 py-1.5">
+                <span className="block font-label text-[9px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Daily Avg
                 </span>
-                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="text-xs font-extrabold text-[#1E1B4B] dark:text-white">
                   {dailyAvgPages} pages
                 </span>
               </div>
-              <div className="rounded-xl border border-slate-200/70 bg-slate-50/80 px-3 py-1.5 dark:border-slate-800 dark:bg-slate-800/60">
-                <span className="block text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="glass-subtle rounded-2xl px-3 py-1.5">
+                <span className="block font-label text-[9px] font-semibold uppercase tracking-wider text-[#777587] dark:text-slate-400">
                   Active Days
                 </span>
                 <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -653,9 +653,9 @@ export default function Dashboard() {
           <div className="relative mt-6 pt-2">
             {/* Subtle horizontal reference grid lines */}
             <div className="pointer-events-none absolute inset-x-0 top-6 bottom-8 flex flex-col justify-between">
-              <div className="border-b border-dashed border-slate-100 dark:border-slate-800/70" />
-              <div className="border-b border-dashed border-slate-100 dark:border-slate-800/70" />
-              <div className="border-b border-dashed border-slate-100 dark:border-slate-800/70" />
+              <div className="border-b border-dashed border-[#1E1B4B]/10 dark:border-white/10" />
+              <div className="border-b border-dashed border-[#1E1B4B]/10 dark:border-white/10" />
+              <div className="border-b border-dashed border-[#1E1B4B]/10 dark:border-white/10" />
             </div>
 
             <div className="relative z-10 grid grid-cols-7 gap-2 sm:gap-3.5 items-end">
@@ -677,12 +677,12 @@ export default function Dashboard() {
                   >
                     {/* Page count label above bar */}
                     <span
-                      className={`text-[10px] font-bold transition-all ${
+                      className={`font-label text-[10px] font-semibold transition-all ${
                         pages > 0
-                          ? "text-brand-600 dark:text-brand-300"
+                          ? "text-[#4F46E5] dark:text-[#c3c0ff]"
                           : isToday
-                          ? "text-slate-600 dark:text-slate-300"
-                          : "text-slate-400 dark:text-slate-600 group-hover:text-slate-500 dark:group-hover:text-slate-400"
+                          ? "text-[#1E1B4B] dark:text-slate-200"
+                          : "text-[#777587] dark:text-slate-500 group-hover:text-[#464555] dark:group-hover:text-slate-300"
                       }`}
                     >
                       {pages}p
@@ -690,21 +690,21 @@ export default function Dashboard() {
 
                     {/* Bar Track */}
                     <div
-                      className={`relative flex h-32 sm:h-36 w-full max-w-[44px] items-end overflow-hidden rounded-2xl p-1 transition-colors ${
+                      className={`relative flex h-32 sm:h-36 w-full max-w-[44px] items-end overflow-hidden rounded-full p-1 transition-colors backdrop-blur-md ${
                         isToday
-                          ? "bg-brand-50/80 ring-1 ring-brand-500/30 dark:bg-brand-950/40 dark:ring-brand-400/30"
-                          : "bg-slate-100/90 dark:bg-slate-800/70 group-hover:bg-slate-200/70 dark:group-hover:bg-slate-800"
+                          ? "bg-indigo-500/12 ring-1 ring-[#4F46E5]/35 dark:bg-indigo-400/15 dark:ring-indigo-300/35"
+                          : "bg-white/50 ring-1 ring-white/60 dark:bg-white/8 dark:ring-white/10 group-hover:bg-white/75 dark:group-hover:bg-white/12"
                       }`}
                     >
                       <div
-                        className={`w-full rounded-xl transition-all duration-700 ${
+                        className={`w-full rounded-full transition-all duration-700 ${
                           pages > 0
                             ? isToday
-                              ? "bg-gradient-to-t from-brand-600 via-brand-500 to-indigo-400 shadow-md shadow-brand-500/30"
-                              : "bg-gradient-to-t from-brand-600/85 to-brand-400/85 group-hover:from-brand-500 group-hover:to-indigo-400"
+                              ? "bg-gradient-to-t from-[#4F46E5] via-[#6366F1] to-[#7C3AED] shadow-md shadow-indigo-500/35"
+                              : "bg-gradient-to-t from-[#4F46E5]/85 to-[#7C3AED]/85 group-hover:from-[#4F46E5] group-hover:to-[#7C3AED]"
                             : isToday
-                            ? "bg-brand-400/50 dark:bg-brand-500/40"
-                            : "bg-slate-200/80 dark:bg-slate-700/50"
+                            ? "bg-[#4F46E5]/45 dark:bg-indigo-400/45"
+                            : "bg-indigo-500/15 dark:bg-white/15"
                         }`}
                         style={{ height: `${barHeight}%` }}
                       />
@@ -713,10 +713,10 @@ export default function Dashboard() {
                     {/* Day Label & Active Indicator */}
                     <div className="flex flex-col items-center gap-1">
                       <span
-                        className={`text-[11px] font-bold ${
+                        className={`font-label text-[11px] font-semibold ${
                           isToday
-                            ? "text-brand-600 dark:text-brand-400"
-                            : "text-slate-600 dark:text-slate-400"
+                            ? "text-[#4F46E5] dark:text-[#c3c0ff]"
+                            : "text-[#464555] dark:text-slate-300"
                         }`}
                       >
                         {day}
@@ -726,7 +726,7 @@ export default function Dashboard() {
                           isActive
                             ? "bg-emerald-500"
                             : isToday
-                            ? "bg-brand-500"
+                            ? "bg-[#4F46E5]"
                             : "bg-transparent"
                         }`}
                         title={
@@ -745,10 +745,10 @@ export default function Dashboard() {
           </div>
 
           {/* Card Footer Insight */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+          <div className="glass-divider mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs text-[#464555] dark:text-slate-300">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-brand-500" />
+                <span className="h-2 w-2 rounded-full bg-[#4F46E5]" />
                 <span>Today ({weeklyDays[todayIdx]})</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -758,7 +758,7 @@ export default function Dashboard() {
             </div>
             <span>
               Total study time:{" "}
-              <strong className="font-bold text-slate-700 dark:text-slate-200">
+              <strong className="font-bold text-[#1E1B4B] dark:text-white">
                 {readingHours > 0
                   ? `${readingHours}h ${readingMins}m`
                   : `${readingMins} mins`}
@@ -772,18 +772,18 @@ export default function Dashboard() {
       <section className="space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h2 className="text-lg sm:text-[22px] font-bold tracking-[-0.01em] text-[#1E1B4B] dark:text-white">
               Continue Reading
             </h2>
             {data?.continueReading && data.continueReading.length > 0 && (
-              <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="glass-subtle rounded-full px-2.5 py-0.5 font-label text-xs font-semibold text-[#4F46E5] dark:text-[#c3c0ff]">
                 {data.continueReading.length}
               </span>
             )}
           </div>
           <Link
             href="/library"
-            className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+            className="inline-flex items-center gap-1 font-label text-xs font-semibold text-[#4F46E5] transition-colors hover:text-[#7C3AED] dark:text-[#c3c0ff] dark:hover:text-white"
           >
             <span>All Books</span>
             <ChevronRightIcon size={14} />
@@ -791,7 +791,7 @@ export default function Dashboard() {
         </div>
 
         {data?.continueReading && data.continueReading.length > 0 ? (
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.continueReading.map((item) => {
               const pct = Math.min(
                 100,
@@ -806,7 +806,7 @@ export default function Dashboard() {
               return (
                 <div
                   key={item.book.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 sm:p-4 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300/80 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-brand-700/60"
+                  className="glass-card glass-card-hover group relative flex flex-col justify-between rounded-[2rem] p-4 sm:p-5"
                 >
                   <div className="flex items-start gap-3.5">
                     <Link
@@ -820,7 +820,7 @@ export default function Dashboard() {
                         bookId={item.book.id}
                         cover={item.book.cover}
                         title={item.book.title}
-                        className="h-20 w-14 sm:h-22 sm:w-16 rounded-xl shadow-sm ring-1 ring-slate-900/10 transition-transform duration-300 group-hover:scale-105 dark:ring-white/10"
+                        className="h-20 w-14 sm:h-22 sm:w-16 rounded-2xl shadow-sm ring-1 ring-white/60 transition-transform duration-300 group-hover:scale-105 dark:ring-white/15"
                       />
                     </Link>
 
@@ -831,37 +831,37 @@ export default function Dashboard() {
                           className="min-w-0 flex-1"
                         >
                           <h3
-                            className="line-clamp-1 text-xs sm:text-sm font-bold text-slate-900 group-hover:text-brand-600 dark:text-slate-100 dark:group-hover:text-brand-400 transition-colors"
+                            className="line-clamp-1 text-sm font-bold text-[#1E1B4B] group-hover:text-[#4F46E5] dark:text-white dark:group-hover:text-[#c3c0ff] transition-colors"
                             title={item.book.title}
                           >
                             {item.book.title}
                           </h3>
                         </Link>
-                        <span className="shrink-0 rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-600 dark:bg-brand-950/90 dark:text-brand-300">
+                        <span className="shrink-0 rounded-full bg-indigo-500/12 px-2 py-0.5 font-label text-[10px] font-semibold text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
                           {pct}%
                         </span>
                       </div>
 
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="mt-0.5 truncate text-xs text-[#464555] dark:text-slate-300">
                         {item.book.author && item.book.author !== "Unknown"
                           ? item.book.author
                           : "Personal eBook"}
                       </p>
 
-                      <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                      <div className="mt-2 flex items-center justify-between text-xs font-medium text-[#464555] dark:text-slate-300">
                         <span>
                           Page {item.progress.currentPage} of{" "}
                           {item.progress.totalPages}
                         </span>
-                        <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                        <span className="font-label text-[11px] text-[#777587] dark:text-slate-400">
                           {pagesLeft}p left
                         </span>
                       </div>
 
                       {/* Progress Bar */}
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-indigo-500/12 dark:bg-white/10">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-400 transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#7C3AED] transition-all duration-500"
                           style={{ width: `${Math.max(4, pct)}%` }}
                         />
                       </div>
@@ -869,12 +869,12 @@ export default function Dashboard() {
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800/80">
+                  <div className="glass-divider mt-3.5 flex items-center justify-between gap-2 border-t pt-3">
                     <Link
                       href={`/book/${item.book.id}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 font-label text-xs font-semibold text-[#464555] hover:text-[#4F46E5] dark:text-slate-300 dark:hover:text-[#c3c0ff] transition-colors"
                     >
-                      <SparklesIcon size={12} className="text-amber-500" />
+                      <SparklesIcon size={12} className="text-[#F59E0B]" />
                       <span>Book Info & AI</span>
                     </Link>
 
@@ -886,7 +886,7 @@ export default function Dashboard() {
                       onTouchStart={() =>
                         prefetchPdf(`/api/books/${item.book.id}/file`)
                       }
-                      className="inline-flex items-center gap-1 rounded-xl bg-brand-600 px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition-all hover:bg-brand-500 active:scale-95"
+                      className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-3.5 py-1.5 font-label text-xs font-semibold text-white shadow-sm transition-all hover:shadow-md active:scale-95"
                     >
                       <span>Read</span>
                       <ChevronRightIcon size={12} />
@@ -897,19 +897,19 @@ export default function Dashboard() {
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white/50 p-8 text-center dark:border-slate-800 dark:bg-slate-900/40">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-950/80 dark:text-brand-400">
+          <div className="glass-card rounded-[2rem] p-8 text-center">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/12 text-[#4F46E5] dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
               <BookOpenIcon size={22} />
             </div>
-            <p className="mt-2.5 text-sm font-bold text-slate-800 dark:text-slate-200">
+            <p className="mt-3 text-sm font-bold text-[#1E1B4B] dark:text-white">
               No active books in progress
             </p>
-            <p className="mx-auto mt-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
+            <p className="mx-auto mt-1 max-w-md text-xs text-[#464555] dark:text-slate-300">
               Pick a book from your library to start reading, highlighting key concepts, and tracking your daily progress.
             </p>
             <Link
               href="/library"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:bg-brand-500"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-5 py-2.5 font-label text-xs font-semibold text-white shadow-md transition-all hover:-translate-y-0.5"
             >
               <BookOpenIcon size={14} />
               <span>Browse Library</span>
@@ -921,27 +921,27 @@ export default function Dashboard() {
       {/* Quick AI Workspace & Tools Grid */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-lg sm:text-[22px] font-bold tracking-[-0.01em] text-[#1E1B4B] dark:text-white">
             Workspace Shortcuts
           </h2>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#464555] dark:text-slate-300">
             Tools to read, translate, and collaborate
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
           <Link
             href="/library"
-            className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-sm dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-brand-700"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-transform group-hover:scale-105 dark:bg-brand-950/80 dark:text-brand-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/12 text-[#4F46E5] transition-transform group-hover:scale-105 dark:bg-indigo-400/18 dark:text-[#c3c0ff]">
               <BookOpenIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="truncate text-xs font-bold text-slate-900 dark:text-white">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
                 eBook Library
               </h3>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
                 Browse & manage PDFs
               </p>
             </div>
@@ -949,16 +949,16 @@ export default function Dashboard() {
 
           <Link
             href="/translate"
-            className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-blue-700"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-transform group-hover:scale-105 dark:bg-blue-950/80 dark:text-blue-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-violet-500/12 text-[#7C3AED] transition-transform group-hover:scale-105 dark:bg-violet-400/18 dark:text-[#d2bbff]">
               <TranslateIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="truncate text-xs font-bold text-slate-900 dark:text-white">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
                 AI Translate
               </h3>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
                 English & Khmer translation
               </p>
             </div>
@@ -967,16 +967,16 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-ai-bot"))}
-            className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-sm dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-amber-700"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4 text-left"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 transition-transform group-hover:scale-105 dark:bg-amber-950/80 dark:text-amber-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400/18 text-[#F59E0B] transition-transform group-hover:scale-105 dark:bg-amber-400/18 dark:text-amber-300">
               <SparklesIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="truncate text-xs font-bold text-slate-900 dark:text-white">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
                 Floating AI Bot
               </h3>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
                 Summon companion chat
               </p>
             </div>
@@ -984,16 +984,16 @@ export default function Dashboard() {
 
           <Link
             href={isAuthenticated ? "/groups" : "/login"}
-            className="group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm dark:border-slate-800/90 dark:bg-slate-900/90 dark:hover:border-emerald-700"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 transition-transform group-hover:scale-105 dark:bg-emerald-950/80 dark:text-emerald-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/12 text-emerald-600 transition-transform group-hover:scale-105 dark:bg-emerald-400/18 dark:text-emerald-300">
               <UsersIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="truncate text-xs font-bold text-slate-900 dark:text-white">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
                 Reading Groups
               </h3>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
                 Shared folders & study clubs
               </p>
             </div>
@@ -1006,17 +1006,17 @@ export default function Dashboard() {
         ref={dialogRef}
         aria-labelledby={goalDialogTitleId}
         {...({ closedby: "any" } as any)}
-        className="m-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+        className="glass-modal m-auto w-full max-w-md rounded-[2rem] p-6 text-[#1E1B4B] backdrop:bg-[#181445]/35 backdrop:backdrop-blur-md dark:text-[#f3eeff]"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2
               id={goalDialogTitleId}
-              className="text-base font-bold text-slate-900 dark:text-white"
+              className="text-base font-bold text-[#1E1B4B] dark:text-white"
             >
               Configure Reading Goal
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 text-xs text-[#464555] dark:text-slate-300">
               Choose your target pages per day to stay consistent.
             </p>
           </div>
@@ -1024,7 +1024,7 @@ export default function Dashboard() {
             type="button"
             onClick={() => setShowGoalModal(false)}
             aria-label="Close goal configuration dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#777587] transition-colors hover:bg-indigo-500/10 hover:text-[#1E1B4B] dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"
           >
             <XIcon size={16} />
           </button>
@@ -1034,7 +1034,7 @@ export default function Dashboard() {
           <div>
             <label
               htmlFor="goal-target-input"
-              className="block text-xs font-bold text-slate-700 dark:text-slate-300"
+              className="block font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200"
             >
               Target Pages Per Day
             </label>
@@ -1046,13 +1046,13 @@ export default function Dashboard() {
               autoFocus
               value={goalTarget}
               onChange={(e) => setGoalTarget(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 outline-none transition-colors focus:border-brand-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-brand-400"
+              className="glass-input mt-1.5 w-full rounded-2xl px-4 py-2.5 text-sm font-bold outline-none"
             />
           </div>
 
           {/* Quick Preset Pills */}
           <div>
-            <span className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">
+            <span className="block font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300 mb-2">
               Quick Presets
             </span>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -1061,10 +1061,10 @@ export default function Dashboard() {
                   key={preset}
                   type="button"
                   onClick={() => setGoalTarget(preset)}
-                  className={`rounded-xl py-1.5 text-xs font-bold transition-all ${
+                  className={`rounded-full py-1.5 font-label text-xs font-semibold transition-all ${
                     goalTarget === preset
-                      ? "bg-brand-600 text-white shadow-xs"
-                      : "border border-slate-200/80 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800"
+                      ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-sm"
+                      : "glass-subtle text-[#464555] hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/15"
                   }`}
                 >
                   {preset}p
@@ -1074,16 +1074,18 @@ export default function Dashboard() {
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-2">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setShowGoalModal(false)}
-              className="rounded-xl px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
             >
               Cancel
-            </button>
+            </Button>
             <Button
               type="submit"
-              className="px-5 py-2 text-xs"
+              size="sm"
+              className="px-5"
               disabled={submittingGoal}
             >
               {submittingGoal ? <Spinner size="sm" /> : "Save Target"}
@@ -1113,22 +1115,22 @@ function MetricCard({
   iconBgClass: string;
 }) {
   return (
-    <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800/90 dark:bg-slate-900/90">
-      {/* Top thin gradient accent bar */}
+    <div className="glass-card glass-card-hover group relative flex flex-col justify-between overflow-hidden rounded-[2rem] p-4 sm:p-5">
+      {/* Top thin specular gradient accent bar */}
       <div
         className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accentClass} opacity-85`}
       />
 
       <div className="flex items-start justify-between gap-2">
         <div>
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span className="font-label text-xs font-semibold text-[#464555] dark:text-slate-300">
             {label}
           </span>
           <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+            <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
               {value}
             </span>
-            <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <span className="glass-subtle rounded-full px-2 py-0.5 font-label text-[10px] font-semibold text-[#464555] dark:text-slate-200">
               {unit}
             </span>
           </div>
@@ -1141,7 +1143,7 @@ function MetricCard({
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] font-medium text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+      <div className="glass-divider mt-3.5 flex items-center justify-between border-t pt-2.5 text-[11px] font-medium text-[#464555] dark:text-slate-300">
         <span className="truncate">{subtitle}</span>
       </div>
     </div>
