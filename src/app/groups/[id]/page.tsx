@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Header from "@/components/Header";
-import { BookSkeletonGrid } from "@/components/ui";
+import { BookSkeletonGrid, MenuHeroCard } from "@/components/ui";
 import CreateFolderModal from "@/components/groups/CreateFolderModal";
 import AddBookToGroupModal from "@/components/groups/AddBookToGroupModal";
 import InviteMemberModal from "@/components/groups/InviteMemberModal";
@@ -234,102 +234,77 @@ export default function GroupDetailPage({ params }: PageProps) {
           )}
         </div>
 
-        {/* Hero Card */}
-        <div className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-6 text-white mb-4 sm:mb-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-[10px] font-semibold tracking-wide uppercase backdrop-blur-md ${
-                    groupData.privacy === "PUBLIC"
-                      ? "bg-emerald-400/20 text-emerald-100 border border-emerald-300/35"
-                      : "bg-amber-400/20 text-amber-100 border border-amber-300/35"
-                  }`}
-                >
-                  {groupData.privacy === "PUBLIC" ? (
-                    <>
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                      Public
-                    </>
-                  ) : (
-                    <>
-                      <LockIcon size={9} />
-                      Private
-                    </>
-                  )}
+        {/* Compact Group Detail Menu Banner */}
+        <MenuHeroCard
+          theme="emerald"
+          className="mb-4 sm:mb-5"
+          icon={<UsersIcon size={19} />}
+          title={groupData.name}
+          eyebrow={groupData.privacy === "PUBLIC" ? "Public Group" : "Private Group"}
+          badges={
+            <>
+              {myMembership && (
+                <span className="glass-subtle inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-[10px] font-semibold uppercase text-[#1E1B4B] dark:text-slate-200">
+                  {isOwnerOrAdmin && <CrownIcon size={9} className="text-[#F59E0B]" />}
+                  {myMembership.role}
                 </span>
-
-                {myMembership && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/16 px-2.5 py-0.5 font-label text-[10px] font-semibold text-white border border-white/25 uppercase backdrop-blur-md">
-                    {isOwnerOrAdmin && <CrownIcon size={9} className="text-[#F59E0B]" />}
-                    {myMembership.role}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white truncate">
-                  {groupData.name}
-                </h1>
-
-                <button
-                  onClick={() => setIsMembersModalOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/16 border border-white/25 hover:bg-white/25 transition backdrop-blur-md"
-                  title="View members"
-                >
-                  <div className="flex -space-x-1.5 overflow-hidden">
-                    {groupData.members?.slice(0, 3).map((m: any) => (
-                      <div
-                        key={m.id}
-                        className="inline-block h-4 w-4 rounded-full ring-1 ring-white/80 bg-gradient-to-tr from-[#4F46E5] to-[#7C3AED] text-white flex items-center justify-center font-bold text-[7px]"
-                      >
-                        {m.user?.name?.[0]?.toUpperCase() || "U"}
-                      </div>
-                    ))}
-                  </div>
-                  <span className="font-label text-[11px] font-semibold text-white">
-                    {groupData.members?.length || 1}
-                  </span>
-                </button>
-              </div>
-
-              {groupData.description && (
-                <p className="mt-1 text-xs sm:text-sm text-[#e2dfff] line-clamp-1 max-w-xl">
-                  {groupData.description}
-                </p>
               )}
-            </div>
-
-            {/* Compact Action Buttons */}
-            {isOwnerOrAdmin && (
-              <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/18">
+              <button
+                type="button"
+                onClick={() => setIsMembersModalOpen(true)}
+                className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 hover:bg-white/80 dark:hover:bg-white/12 transition"
+                title="View members"
+              >
+                <div className="flex -space-x-1.5 overflow-hidden">
+                  {groupData.members?.slice(0, 3).map((m: any) => (
+                    <div
+                      key={m.id}
+                      className="inline-flex h-4 w-4 items-center justify-center rounded-full ring-1 ring-white/80 bg-gradient-to-tr from-emerald-500 to-teal-600 text-white font-bold text-[7px]"
+                    >
+                      {m.user?.name?.[0]?.toUpperCase() || "U"}
+                    </div>
+                  ))}
+                </div>
+                <span className="font-label text-[10px] font-semibold text-[#1E1B4B] dark:text-slate-200">
+                  {groupData.members?.length || 1}
+                </span>
+              </button>
+            </>
+          }
+          description={groupData.description || undefined}
+          rightSlot={
+            isOwnerOrAdmin ? (
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
+                  type="button"
                   onClick={() => setIsAddBookModalOpen(true)}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white font-label text-xs font-semibold text-[#4F46E5] shadow-md transition-all hover:bg-[#eef2ff] active:scale-95 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 font-label text-xs font-semibold text-white shadow-sm transition-all hover:opacity-95 active:scale-95 whitespace-nowrap"
                 >
                   <PlusIcon size={13} />
                   <span>Add Book</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setIsFolderModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/30 bg-white/16 hover:bg-white/25 font-label text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 whitespace-nowrap"
+                  className="glass-subtle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200 hover:bg-white/80 dark:hover:bg-white/12 transition-all active:scale-95 whitespace-nowrap"
                 >
                   <FolderPlusIcon size={13} />
                   <span>Folder</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setIsInviteModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/30 bg-white/16 hover:bg-white/25 font-label text-xs font-semibold text-white backdrop-blur-md transition-all active:scale-95 whitespace-nowrap"
+                  className="glass-subtle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-xs font-semibold text-[#1E1B4B] dark:text-slate-200 hover:bg-white/80 dark:hover:bg-white/12 transition-all active:scale-95 whitespace-nowrap"
                 >
                   <UserPlusIcon size={13} />
                   <span>Invite</span>
                 </button>
               </div>
-            )}
-          </div>
-        </div>
+            ) : undefined
+          }
+        />
 
         {/* Folders Navigation Bar */}
         <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1.5 mb-4 sm:mb-5 scrollbar-none">

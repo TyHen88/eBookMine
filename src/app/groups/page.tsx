@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import GroupCard from "@/components/groups/GroupCard";
 import CreateGroupModal from "@/components/groups/CreateGroupModal";
 import JoinGroupModal from "@/components/groups/JoinGroupModal";
+import { MenuHeroCard } from "@/components/ui";
 import {
   UsersIcon,
   PlusIcon,
@@ -79,52 +80,40 @@ export default function GroupsPage() {
       <Header />
 
       <main className="mx-auto w-full max-w-[1280px] flex-1 space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
-        {/* Hero Section */}
-        <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold text-white backdrop-blur-md">
-                  <UsersIcon size={12} className="text-[#F59E0B]" />
-                  <span>Collaborative Study Spaces</span>
-                </span>
-                <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-semibold text-[#e2dfff] backdrop-blur-md">
-                  {myGroups.length} My Groups • {publicGroups.length} Public
-                </span>
-              </div>
-              <h1 className="font-extrabold tracking-[-0.02em] text-white text-[26px] leading-[32px] sm:text-[34px] sm:leading-[42px]">
-                Reading Groups & Shared Folders
-              </h1>
-              <p className="text-sm text-[#e2dfff] max-w-2xl">
-                Create reading groups with friends, organize books into themed folders, and collaborate on study collections.
-              </p>
-            </div>
-
-            {/* Quick Actions */}
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        {/* Compact Reading Groups Menu Banner */}
+        <MenuHeroCard
+          theme="emerald"
+          icon={<UsersIcon size={19} />}
+          title="Reading Groups"
+          eyebrow={`${myGroups.length} My Groups`}
+          badges={
+            <span className="glass-subtle rounded-full px-2.5 py-0.5 font-label text-[10px] font-medium text-[#464555] dark:text-slate-300">
+              {publicGroups.length} Public
+            </span>
+          }
+          description="Create study clubs with friends, organize books into shared folders, and collaborate together."
+          rightSlot={
+            <>
               <button
                 type="button"
                 onClick={() => setIsJoinOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/20 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:bg-white/30 active:scale-95"
+                className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-label text-xs font-semibold text-[#1E1B4B] transition-all hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/12 active:scale-95"
               >
-                <UserPlusIcon size={15} />
-                <span>Join with Code</span>
+                <UserPlusIcon size={13} />
+                <span>Join Code</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28)] transition-all hover:bg-[#eef2ff] hover:-translate-y-0.5 active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-3.5 py-2 font-label text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] transition-all hover:opacity-95 active:scale-95"
               >
-                <PlusIcon size={15} />
+                <PlusIcon size={13} />
                 <span>Create Group</span>
               </button>
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
 
         {/* Navigation Tabs & Search Command Bar */}
         <div className="glass-card flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 rounded-[2rem] p-3.5 sm:p-4">

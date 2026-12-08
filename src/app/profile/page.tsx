@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import Header from "@/components/Header";
 import GroupCard from "@/components/groups/GroupCard";
-import { BookSkeletonGrid } from "@/components/ui";
+import { BookSkeletonGrid, MenuHeroCard } from "@/components/ui";
 import {
   StarIcon,
   BookOpenIcon,
@@ -123,97 +123,80 @@ export default function ProfilePage() {
       <Header />
 
       <main className="flex-1 w-full max-w-[1280px] mx-auto space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
-        {/* Profile Hero Section */}
-        <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
-            {/* User Info */}
-            <div className="flex items-center gap-4">
-              {user?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={user.image}
-                  alt=""
-                  className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover ring-2 ring-white/40 shadow-md"
-                />
-              ) : (
-                <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/18 ring-1 ring-white/30 backdrop-blur-md text-white font-extrabold text-xl sm:text-2xl shadow-md">
-                  {user?.name?.[0]?.toUpperCase() || "U"}
-                </div>
-              )}
-
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
-                    {user?.name || "Book Reader"}
-                  </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/16 px-2.5 py-0.5 font-label text-[10px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
-                    <CrownIcon size={10} className="text-[#F59E0B]" />
-                    {user?.role || "READER"}
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-[#e2dfff] mt-0.5">
-                  {user?.email}
-                </p>
-              </div>
-            </div>
-
-            {/* Quick Action */}
+        {/* Compact Profile Menu Banner */}
+        <MenuHeroCard
+          theme="rose"
+          icon={
+            user?.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.image}
+                alt=""
+                className="h-full w-full rounded-xl object-cover"
+              />
+            ) : (
+              <span className="text-base font-extrabold">
+                {user?.name?.[0]?.toUpperCase() || "U"}
+              </span>
+            )
+          }
+          title={user?.name || "Book Reader"}
+          eyebrow={user?.role || "READER"}
+          description={user?.email || "Manage your favorites, reading progress, and groups."}
+          rightSlot={
             <button
               type="button"
               onClick={() => signOut()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/18 hover:bg-red-500/80 font-label text-xs font-semibold text-white ring-1 ring-white/25 backdrop-blur-md transition-all active:scale-95"
+              className="glass-subtle inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-xs font-semibold text-[#464555] hover:bg-rose-500/12 hover:text-rose-600 dark:text-slate-200 dark:hover:text-rose-300 transition-all active:scale-95"
             >
-              <LogOutIcon size={14} />
+              <LogOutIcon size={13} />
               <span>Sign Out</span>
             </button>
-          </div>
-
-          {/* Stat Cards Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-white/18 relative z-10">
-            <div className="glass-hero-inner rounded-2xl p-3.5">
-              <div className="flex items-center gap-1.5 text-[#F59E0B] mb-1">
-                <StarIcon size={14} filled />
-                <span className="font-label text-xs font-semibold text-[#e2dfff]">Favorites</span>
+          }
+          footer={
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="glass-menu-inner flex items-center justify-between rounded-xl px-3 py-2">
+                <div className="flex items-center gap-1.5 text-[#F59E0B]">
+                  <StarIcon size={13} filled />
+                  <span className="font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">Favorites</span>
+                </div>
+                <span className="text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {stats.favoritesCount || 0}
+                </span>
               </div>
-              <p className="text-xl sm:text-2xl font-extrabold text-white">
-                {stats.favoritesCount || 0}
-              </p>
-            </div>
 
-            <div className="glass-hero-inner rounded-2xl p-3.5">
-              <div className="flex items-center gap-1.5 text-[#c3c0ff] mb-1">
-                <BookOpenIcon size={14} />
-                <span className="font-label text-xs font-semibold text-[#e2dfff]">Reading</span>
+              <div className="glass-menu-inner flex items-center justify-between rounded-xl px-3 py-2">
+                <div className="flex items-center gap-1.5 text-[#4F46E5] dark:text-[#c3c0ff]">
+                  <BookOpenIcon size={13} />
+                  <span className="font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">Reading</span>
+                </div>
+                <span className="text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {stats.inProgressCount || 0}
+                </span>
               </div>
-              <p className="text-xl sm:text-2xl font-extrabold text-white">
-                {stats.inProgressCount || 0}
-              </p>
-            </div>
 
-            <div className="glass-hero-inner rounded-2xl p-3.5">
-              <div className="flex items-center gap-1.5 text-emerald-300 mb-1">
-                <CheckIcon size={14} />
-                <span className="font-label text-xs font-semibold text-[#e2dfff]">Completed</span>
+              <div className="glass-menu-inner flex items-center justify-between rounded-xl px-3 py-2">
+                <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-300">
+                  <CheckIcon size={13} />
+                  <span className="font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">Completed</span>
+                </div>
+                <span className="text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {stats.completedCount || 0}
+                </span>
               </div>
-              <p className="text-xl sm:text-2xl font-extrabold text-white">
-                {stats.completedCount || 0}
-              </p>
-            </div>
 
-            <div className="glass-hero-inner rounded-2xl p-3.5">
-              <div className="flex items-center gap-1.5 text-[#d2bbff] mb-1">
-                <UsersIcon size={14} />
-                <span className="font-label text-xs font-semibold text-[#e2dfff]">Groups</span>
+              <div className="glass-menu-inner flex items-center justify-between rounded-xl px-3 py-2">
+                <div className="flex items-center gap-1.5 text-[#7C3AED] dark:text-[#d2bbff]">
+                  <UsersIcon size={13} />
+                  <span className="font-label text-[11px] font-semibold text-[#464555] dark:text-slate-300">Groups</span>
+                </div>
+                <span className="text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {groups.length || stats.groupsCount || 0}
+                </span>
               </div>
-              <p className="text-xl sm:text-2xl font-extrabold text-white">
-                {groups.length || stats.groupsCount || 0}
-              </p>
             </div>
-          </div>
-        </section>
+          }
+        />
 
         {/* Tab Navigation */}
         <div className="glass-card flex items-center justify-between gap-2 rounded-[2rem] p-2.5 overflow-x-auto scrollbar-none">

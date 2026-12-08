@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import { aiProvider } from "@/lib/ai/aiService";
 import { retrieveRelevantChunks } from "@/lib/rag/retriever";
+import { extractVocabularyWordsFromPages } from "@/lib/learning/wordExtractor";
+import { enrichWordForFlashcard } from "@/lib/learning/wordMediaService";
 
 export interface SubmitAnswerInput {
   questionId: string;
@@ -393,11 +395,17 @@ export async function getFlashcardsStudioData(
       isDue,
       isMastered,
       nextIntervals: previewSM2Intervals(card),
-      bookRouteId: card.book.driveFileId || card.book.id,
+      book: card.book ?? {
+        id: "general",
+        driveFileId: null,
+        title: "General Deck",
+        coverUrl: null,
+      },
+      bookRouteId: card.book?.driveFileId || card.book?.id || "general",
     };
   });
 
-  // Group into per-book decks across all cards
+  // Group into per-book decks / Noji-style collections across all cards
   const deckMap = new Map<
     string,
     {
@@ -407,25 +415,43 @@ export async function getFlashcardsStudioData(
       coverUrl: string | null;
       total: number;
       due: number;
+      learning: number;
       mastered: number;
+      previewImages: string[];
+      lastReviewedAt: string | null;
     }
   >();
 
   for (const card of enrichedAll) {
-    const existing = deckMap.get(card.bookId);
+    const deckKey = card.bookId || "general";
+    const existing = deckMap.get(deckKey);
     if (existing) {
       existing.total += 1;
       if (card.isDue) existing.due += 1;
-      if (card.isMastered) existing.mastered += 1;
+      else if (card.isMastered) existing.mastered += 1;
+      else existing.learning += 1;
+      if (card.imageUrl && existing.previewImages.length < 3 && !existing.previewImages.includes(card.imageUrl)) {
+        existing.previewImages.push(card.imageUrl);
+      }
+      if (
+        card.lastReviewedAt &&
+        (!existing.lastReviewedAt ||
+          new Date(card.lastReviewedAt) > new Date(existing.lastReviewedAt))
+      ) {
+        existing.lastReviewedAt = card.lastReviewedAt.toISOString();
+      }
     } else {
-      deckMap.set(card.bookId, {
-        bookId: card.bookId,
+      deckMap.set(deckKey, {
+        bookId: deckKey,
         bookRouteId: card.bookRouteId,
         title: card.book.title,
         coverUrl: card.book.coverUrl,
         total: 1,
         due: card.isDue ? 1 : 0,
+        learning: !card.isDue && !card.isMastered ? 1 : 0,
         mastered: card.isMastered ? 1 : 0,
+        previewImages: card.imageUrl ? [card.imageUrl] : [],
+        lastReviewedAt: card.lastReviewedAt ? card.lastReviewedAt.toISOString() : null,
       });
     }
   }
@@ -497,6 +523,13 @@ export async function createFlashcard(
     chapter?: string;
     page?: number;
     difficulty?: "easy" | "medium" | "hard";
+    imageUrl?: string;
+    phonetic?: string;
+    audioUrl?: string;
+    partOfSpeech?: string;
+    example?: string;
+    synonyms?: string;
+    antonyms?: string;
   }
 ) {
   const book = await resolveBookByIdOrDriveId(data.bookId);
@@ -511,6 +544,13 @@ export async function createFlashcard(
       chapter: data.chapter || null,
       page: data.page || null,
       difficulty: data.difficulty || "medium",
+      imageUrl: data.imageUrl || null,
+      phonetic: data.phonetic || null,
+      audioUrl: data.audioUrl || null,
+      partOfSpeech: data.partOfSpeech || null,
+      example: data.example || null,
+      synonyms: data.synonyms || null,
+      antonyms: data.antonyms || null,
     },
     include: {
       book: {
@@ -532,6 +572,13 @@ export async function updateFlashcard(
     chapter?: string | null;
     page?: number | null;
     difficulty?: "easy" | "medium" | "hard";
+    imageUrl?: string | null;
+    phonetic?: string | null;
+    audioUrl?: string | null;
+    partOfSpeech?: string | null;
+    example?: string | null;
+    synonyms?: string | null;
+    antonyms?: string | null;
   }
 ) {
   const existing = await prisma.flashcard.findFirst({
@@ -547,6 +594,13 @@ export async function updateFlashcard(
       ...(data.chapter !== undefined ? { chapter: data.chapter } : {}),
       ...(data.page !== undefined ? { page: data.page } : {}),
       ...(data.difficulty !== undefined ? { difficulty: data.difficulty } : {}),
+      ...(data.imageUrl !== undefined ? { imageUrl: data.imageUrl || null } : {}),
+      ...(data.phonetic !== undefined ? { phonetic: data.phonetic || null } : {}),
+      ...(data.audioUrl !== undefined ? { audioUrl: data.audioUrl || null } : {}),
+      ...(data.partOfSpeech !== undefined ? { partOfSpeech: data.partOfSpeech || null } : {}),
+      ...(data.example !== undefined ? { example: data.example || null } : {}),
+      ...(data.synonyms !== undefined ? { synonyms: data.synonyms || null } : {}),
+      ...(data.antonyms !== undefined ? { antonyms: data.antonyms || null } : {}),
     },
     include: {
       book: {
@@ -554,6 +608,130 @@ export async function updateFlashcard(
       },
     },
   });
+}
+
+export interface WordPipelineProgress {
+  stage: "splitting" | "enriching" | "saving";
+  message: string;
+  completed?: number;
+  total?: number;
+  imagesFound?: number;
+  words?: string[];
+}
+
+/**
+ * Split page-segmented text from a book or uploaded file into vocabulary flashcards,
+ * enriching each word with free images (Openverse/Wikipedia/Wikimedia) & dictionary definitions.
+ */
+export async function generateWordFlashcardsFromPages(
+  userId: string,
+  bookId: string,
+  pages: Array<{ page: number; text: string }>,
+  options?: {
+    maxWords?: number;
+    minLength?: number;
+    includeImages?: boolean;
+    chapterLabel?: string;
+    onProgress?: (event: WordPipelineProgress) => void;
+  }
+) {
+  const book = await resolveBookByIdOrDriveId(bookId);
+  if (!book) throw new Error("Book not found");
+
+  const extracted = extractVocabularyWordsFromPages(pages, {
+    maxWords: options?.maxWords ?? 20,
+    minLength: options?.minLength ?? 5,
+  });
+
+  if (extracted.length === 0) {
+    throw new Error("No readable vocabulary words were found in this document.");
+  }
+
+  // Avoid duplicating existing flashcards for the same word in this book
+  const existingCards = await prisma.flashcard.findMany({
+    where: { userId, bookId: book.id },
+    select: { question: true },
+  });
+  const existingWords = new Set(
+    existingCards.map((c) => c.question.trim().toLowerCase())
+  );
+
+  const freshWords = extracted.filter((w) => !existingWords.has(w.word.toLowerCase()));
+  const wordsToProcess = freshWords.length > 0 ? freshWords : extracted;
+
+  options?.onProgress?.({
+    stage: "splitting",
+    message: `Extracted ${wordsToProcess.length} vocabulary words from ${pages.length} pages`,
+    total: wordsToProcess.length,
+    words: wordsToProcess.slice(0, 12).map((w) => w.word),
+  });
+
+  const enrichedCards = [];
+  const batchSize = 4;
+  let imagesFound = 0;
+
+  for (let i = 0; i < wordsToProcess.length; i += batchSize) {
+    const batch = wordsToProcess.slice(i, i + batchSize);
+    const enrichedBatch = await Promise.all(
+      batch.map((item) =>
+        enrichWordForFlashcard(item.word, {
+          contextSentence: item.contextSentence,
+          page: item.page,
+          includeImages: options?.includeImages !== false,
+        })
+      )
+    );
+    for (const c of enrichedBatch) {
+      if (c.imageUrl) imagesFound += 1;
+    }
+    enrichedCards.push(...enrichedBatch);
+
+    options?.onProgress?.({
+      stage: "enriching",
+      message: `Enriched ${enrichedCards.length} / ${wordsToProcess.length} words (${imagesFound} images found)`,
+      completed: enrichedCards.length,
+      total: wordsToProcess.length,
+      imagesFound,
+    });
+  }
+
+  options?.onProgress?.({
+    stage: "saving",
+    message: `Saving ${enrichedCards.length} flashcards to your library deck...`,
+    completed: 0,
+    total: enrichedCards.length,
+    imagesFound,
+  });
+
+  const created = [];
+  for (const card of enrichedCards) {
+    const row = await prisma.flashcard.create({
+      data: {
+        userId,
+        bookId: book.id,
+        chapter: options?.chapterLabel || "Vocabulary Words",
+        page: card.page || 1,
+        question: card.question,
+        answer: card.answer,
+        imageUrl: card.imageUrl || null,
+        phonetic: card.phonetic || null,
+        audioUrl: card.audioUrl || null,
+        partOfSpeech: card.partOfSpeech || null,
+        example: card.example || null,
+        synonyms: card.synonyms || null,
+        antonyms: card.antonyms || null,
+        difficulty: card.difficulty,
+      },
+      include: {
+        book: {
+          select: { id: true, driveFileId: true, title: true, coverUrl: true },
+        },
+      },
+    });
+    created.push(row);
+  }
+
+  return created;
 }
 
 /**

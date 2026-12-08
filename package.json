@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "migrate-library": "tsx scripts/migrate-library-json.ts"
+    "migrate-library": "tsx scripts/migrate-library-json.ts",
+    "book-to-flashcards": "node scripts/book-to-flashcards.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.4.0",

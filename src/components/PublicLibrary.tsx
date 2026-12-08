@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BookMeta } from "@/lib/types";
 import BookCard from "./BookCard";
-import { BookSkeletonGrid, Spinner } from "./ui";
+import { BookSkeletonGrid, MenuHeroCard, Spinner } from "./ui";
 import {
   BookOpenIcon,
   GridIcon,
@@ -97,32 +97,27 @@ export default function PublicLibrary() {
 
   return (
     <main className="mx-auto w-full max-w-[1280px] space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
-      {/* Creative Hero Banner */}
-      <div className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
-        <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/15 blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold backdrop-blur-md">
-              <SparklesIcon size={12} className="text-[#F59E0B]" />
-              <span>Public eBook Collection</span>
-            </div>
-            <h1 className="mt-2 text-[26px] leading-[32px] sm:text-[34px] sm:leading-[42px] font-extrabold tracking-[-0.02em] text-white">
-              Explore eBookMine Library
-            </h1>
-            <p className="mt-1 max-w-xl text-sm text-[#e2dfff] line-clamp-1 sm:line-clamp-none">
-              Discover curated eBooks, interactive RAG AI study notes, and personal reading progress trackers.
-            </p>
-          </div>
-
-          <div className="glass-hero-inner flex shrink-0 items-center gap-2.5 rounded-2xl px-4 py-2.5">
-            <span className="text-lg">📚</span>
-            <div>
-              <span className="block text-sm font-extrabold text-white">{books.length} eBooks</span>
-              <span className="block font-label text-[10px] text-[#e2dfff] font-medium">Available in eBookMine</span>
+      {/* Compact Public Library Menu Banner */}
+      <MenuHeroCard
+        theme="blue"
+        icon={<BookOpenIcon size={19} />}
+        title="Explore eBookMine Library"
+        eyebrow="Public Collection"
+        description="Discover curated eBooks, interactive RAG AI study notes, and personal reading progress trackers."
+        rightSlot={
+          <div className="glass-menu-inner flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2">
+            <BookOpenIcon size={15} className="text-blue-600 dark:text-sky-300" />
+            <div className="leading-tight">
+              <span className="block text-xs font-extrabold text-[#1E1B4B] dark:text-white">
+                {books.length} eBooks
+              </span>
+              <span className="block font-label text-[10px] text-[#464555] dark:text-slate-300">
+                Available now
+              </span>
             </div>
           </div>
-        </div>
-      </div>
+        }
+      />
 
       {/* Floating Command & Filter Control Bar */}
       <div className="glass-card rounded-[2rem] p-4 sm:p-5 space-y-3">

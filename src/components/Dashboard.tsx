@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { DashboardData } from "@/lib/dashboardService";
-import { Button, Spinner, BookLoader } from "./ui";
+import { Button, MenuHeroCard, Spinner, BookLoader } from "./ui";
 import { useToast } from "./ui/Toast";
 import AuthPromptModal from "./AuthPromptModal";
 import BookThumbnailImg from "./BookThumbnailImg";
@@ -245,201 +245,146 @@ export default function Dashboard() {
         <AuthPromptModal onClose={() => setShowAuthModal(false)} />
       )}
 
-      {/* Hero Greeting & Momentum Workspace Banner */}
-      <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-8 text-white">
-        {/* Decorative ambient light & mesh accents */}
-        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)",
-            backgroundSize: "20px 20px",
-          }}
-        />
-
-        <div className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
-          {/* Left Column: Greeting, Value Prop & Primary Actions */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-3.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold text-white backdrop-blur-md">
-                <SparklesIcon size={12} className="text-[#F59E0B]" />
-                <span>
-                  {isAuthenticated
-                    ? `Welcome back, ${userName}!`
-                    : "Welcome to eBookMine Library"}
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-medium text-[#dad7ff] backdrop-blur-md">
-                <ClockIcon size={11} className="text-[#c3c0ff]" />
-                <span>{formattedToday}</span>
+      {/* Compact Liquid Glass Dashboard Menu Banner */}
+      <MenuHeroCard
+        theme="indigo"
+        layout="split"
+        icon={<SparklesIcon size={19} />}
+        eyebrow={isAuthenticated ? `Welcome back, ${userName}` : "eBookMine Workspace"}
+        badges={
+          <>
+            <span className="glass-subtle inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-[10px] font-medium text-[#464555] dark:text-slate-300">
+              <ClockIcon size={10} />
+              <span>{formattedToday}</span>
+            </span>
+            {booksReading > 0 && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-0.5 font-label text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-500/20 dark:bg-emerald-400/15 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                {booksReading} Active
               </span>
-              {booksReading > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-emerald-400/20 px-2.5 py-1 font-label text-xs font-semibold text-emerald-100 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                  {booksReading} {booksReading === 1 ? "Book" : "Books"} Active
-                </span>
-              )}
-            </div>
+            )}
+          </>
+        }
+        title={
+          isAuthenticated
+            ? "Reading Momentum"
+            : "Read, Understand & Master Any PDF"
+        }
+        description={
+          isAuthenticated
+            ? "Track daily targets, review spaced-repetition flashcards, and maintain your study streak."
+            : "Sign in to sync your eBook library, reading progress, and AI RAG study tools."
+        }
+        actions={
+          <>
+            <Link
+              href="/library"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-3.5 py-1.5 font-label text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(79,70,229,0.5)] transition-all hover:opacity-95 active:scale-95"
+            >
+              <BookOpenIcon size={13} />
+              <span>Open Library</span>
+            </Link>
 
-            <div>
-              <h1 className="font-extrabold tracking-[-0.025em] text-white text-[30px] leading-[36px] sm:text-[38px] sm:leading-[44px] lg:text-[42px] lg:leading-[50px]">
-                {isAuthenticated
-                  ? "Keep Up Your Reading Momentum"
-                  : "Read, Understand & Master Any PDF"}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-[#e2dfff] leading-relaxed">
-                {isAuthenticated
-                  ? "Track daily reading targets, review AI-generated flashcards, and build consistent study streaks across your personal library."
-                  : "Sign in to sync your personal eBook library, save reading progress across devices, and study with AI RAG tools."}
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={handleOpenSetGoal}
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold text-[#1E1B4B] transition-all hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/12 active:scale-95"
+            >
+              <PlusIcon size={13} />
+              <span>Set Goal</span>
+            </button>
 
-            {/* Action Buttons & Quick Workspace Pills */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <Link
-                href="/library"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all hover:bg-[#eef2ff] hover:-translate-y-0.5 active:scale-95"
-              >
-                <BookOpenIcon size={15} />
-                <span>Open Library</span>
-              </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-ai-bot"))}
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold text-[#1E1B4B] transition-all hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/12 active:scale-95"
+            >
+              <SparklesIcon size={13} className="text-[#F59E0B]" />
+              <span>AI Bot</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={handleOpenSetGoal}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/20 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:bg-white/30 hover:-translate-y-0.5 active:scale-95"
-              >
-                <PlusIcon size={15} />
-                <span>Set Goal</span>
-              </button>
+            <Link
+              href="/flashcards"
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold text-[#7C3AED] transition-all hover:bg-white/80 dark:text-[#d2bbff] dark:hover:bg-white/12 active:scale-95"
+            >
+              <LayersIcon size={13} />
+              <span>Flashcards</span>
+            </Link>
 
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-ai-bot"))}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
-              >
-                <SparklesIcon size={14} className="text-[#F59E0B]" />
-                <span>Summon AI Bot</span>
-              </button>
-
-              <Link
-                href="/flashcards"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-3.5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
-              >
-                <LayersIcon size={14} className="text-[#c3c0ff]" />
-                <span>Flashcards</span>
-              </Link>
-
-              <Link
-                href="/challenges"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-3.5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
-              >
-                <TrophyIcon size={14} className="text-[#F59E0B]" />
-                <span>Challenges</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Column: Quick Resume Spotlight Card */}
-          <div className="lg:col-span-5 xl:col-span-4">
-            {topContinue ? (
-              <div className="glass-hero-inner rounded-2xl p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wider text-[#e2dfff]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+            <Link
+              href="/challenges"
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-xs font-semibold text-amber-700 transition-all hover:bg-white/80 dark:text-amber-300 dark:hover:bg-white/12 active:scale-95"
+            >
+              <TrophyIcon size={13} />
+              <span>Challenges</span>
+            </Link>
+          </>
+        }
+        rightSlot={
+          topContinue ? (
+            <div className="glass-menu-inner flex items-center gap-3 rounded-xl p-2.5 sm:p-3">
+              <BookThumbnailImg
+                bookId={topContinue.book.id}
+                cover={topContinue.book.cover}
+                title={topContinue.book.title}
+                className="h-14 w-10 shrink-0 rounded-lg shadow-sm ring-1 ring-white/40 dark:ring-white/15"
+              />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-[#4F46E5] dark:text-[#c3c0ff]">
                     Jump Back In
                   </span>
-                  <span className="rounded-full bg-white/18 px-2.5 py-0.5 font-label text-[11px] font-semibold text-white">
-                    {topContinue.progress.progressPercentage}% Complete
+                  <span className="font-label text-[10px] font-bold text-[#1E1B4B] dark:text-white">
+                    {topContinue.progress.progressPercentage}%
                   </span>
                 </div>
-
-                <div className="flex items-center gap-3.5">
-                  <BookThumbnailImg
-                    bookId={topContinue.book.id}
-                    cover={topContinue.book.cover}
-                    title={topContinue.book.title}
-                    className="h-16 w-12 sm:h-20 sm:w-14 shrink-0 rounded-xl shadow-md ring-1 ring-white/30"
+                <h2 className="truncate text-xs font-bold text-[#1E1B4B] dark:text-white">
+                  {topContinue.book.title}
+                </h2>
+                <div className="h-1 w-full overflow-hidden rounded-full bg-indigo-500/15 dark:bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED]"
+                    style={{
+                      width: `${Math.max(4, topContinue.progress.progressPercentage)}%`,
+                    }}
                   />
-                  <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-sm font-bold text-white">
-                      {topContinue.book.title}
-                    </h2>
-                    <p className="truncate text-xs text-[#dad7ff] mt-0.5">
-                      {topContinue.book.author || "Personal Library"}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-white/95">
-                      Page {topContinue.progress.currentPage} of{" "}
-                      {topContinue.progress.totalPages}
-                    </p>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#c3c0ff] to-white transition-all duration-500"
-                        style={{
-                          width: `${Math.max(
-                            4,
-                            topContinue.progress.progressPercentage
-                          )}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-white/18">
-                  <Link
-                    href={`/book/${topContinue.book.id}`}
-                    className="font-label text-xs font-semibold text-[#e2dfff] hover:text-white transition-colors"
-                  >
-                    Book Details & AI
-                  </Link>
-                  <Link
-                    href={`/read/${topContinue.book.id}`}
-                    onMouseEnter={() =>
-                      prefetchPdf(`/api/books/${topContinue.book.id}/file`)
-                    }
-                    onTouchStart={() =>
-                      prefetchPdf(`/api/books/${topContinue.book.id}/file`)
-                    }
-                    className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-label text-xs font-semibold text-[#4F46E5] shadow-sm transition-all hover:bg-[#eef2ff] active:scale-95"
-                  >
-                    <span>Resume Reading</span>
-                    <ChevronRightIcon size={13} />
-                  </Link>
                 </div>
               </div>
-            ) : (
-              <div className="glass-hero-inner rounded-2xl p-4 sm:p-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/18 text-[#F59E0B] ring-1 ring-white/25">
-                    <BookOpenIcon size={20} />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="text-sm font-bold text-white">
-                      Ready for Your Next Chapter?
-                    </h2>
-                    <p className="mt-0.5 text-xs text-[#e2dfff]">
-                      Open any book in your library to track pages, highlights, and AI notes automatically.
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-3.5 flex items-center justify-between border-t border-white/18 pt-3 font-label text-xs text-[#e2dfff]">
-                  <span>Daily Target: {goalTargetVal} pages</span>
-                  <Link
-                    href="/library"
-                    className="font-semibold text-white hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Browse Books</span>
-                    <ChevronRightIcon size={12} />
-                  </Link>
-                </div>
+              <Link
+                href={`/read/${topContinue.book.id}`}
+                onMouseEnter={() =>
+                  prefetchPdf(`/api/books/${topContinue.book.id}/file`)
+                }
+                onTouchStart={() =>
+                  prefetchPdf(`/api/books/${topContinue.book.id}/file`)
+                }
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-3 py-1.5 font-label text-[11px] font-semibold text-white shadow-sm transition-all hover:opacity-95 active:scale-95"
+              >
+                <span>Resume</span>
+                <ChevronRightIcon size={12} />
+              </Link>
+            </div>
+          ) : (
+            <div className="glass-menu-inner flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1E1B4B] dark:text-white">
+                  Daily Target: {goalTargetVal} pages
+                </p>
+                <p className="text-[11px] text-[#464555] dark:text-slate-300 truncate">
+                  Open any PDF to track pages & highlights
+                </p>
               </div>
-            )}
-          </div>
-        </div>
-      </section>
+              <Link
+                href="/library"
+                className="inline-flex shrink-0 items-center gap-1 font-label text-xs font-semibold text-[#4F46E5] hover:underline dark:text-[#c3c0ff]"
+              >
+                <span>Browse</span>
+                <ChevronRightIcon size={12} />
+              </Link>
+            </div>
+          )
+        }
+      />
 
       {/* Guest Mode Onboarding & Showcase Banner */}
       {!isAuthenticated && (

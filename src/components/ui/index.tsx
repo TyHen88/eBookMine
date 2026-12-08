@@ -7,6 +7,8 @@ import { SearchIcon } from "./icons";
 
 export * from "./icons";
 export * from "./Button";
+export * from "./MenuHeroCard";
+export * from "./ModalPortal";
 export { default as AiMarkdownView, formatInlineText } from "./AiMarkdownView";
 
 /** Shared control surface (inputs, selects) — frosted Liquid Glass capsule. */

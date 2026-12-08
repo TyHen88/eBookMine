@@ -56,6 +56,13 @@ export const flashcardCreateSchema = z.object({
   chapter: z.string().trim().max(150).optional(),
   page: z.number().int().min(1).max(10000).optional(),
   difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+  imageUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  phonetic: z.string().trim().max(120).optional(),
+  audioUrl: z.string().trim().url().max(2000).optional().or(z.literal("")),
+  partOfSpeech: z.string().trim().max(60).optional(),
+  example: z.string().trim().max(600).optional(),
+  synonyms: z.string().trim().max(400).optional(),
+  antonyms: z.string().trim().max(400).optional(),
 });
 
 export const flashcardUpdateSchema = z.object({
@@ -64,6 +71,13 @@ export const flashcardUpdateSchema = z.object({
   chapter: z.string().trim().max(150).nullable().optional(),
   page: z.number().int().min(1).max(10000).nullable().optional(),
   difficulty: z.enum(["easy", "medium", "hard"]).optional(),
+  imageUrl: z.string().trim().url().max(2000).nullable().optional().or(z.literal("")),
+  phonetic: z.string().trim().max(120).nullable().optional(),
+  audioUrl: z.string().trim().url().max(2000).nullable().optional().or(z.literal("")),
+  partOfSpeech: z.string().trim().max(60).nullable().optional(),
+  example: z.string().trim().max(600).nullable().optional(),
+  synonyms: z.string().trim().max(400).nullable().optional(),
+  antonyms: z.string().trim().max(400).nullable().optional(),
 });
 
 export const goalSchema = z.object({

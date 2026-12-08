@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookMeta } from "@/lib/types";
 import BookCard from "./BookCard";
 import BookDetailModal from "./BookDetailModal";
-import { BookSkeletonGrid, SearchInput, Select, Spinner } from "./ui";
+import { BookSkeletonGrid, MenuHeroCard, SearchInput, Select, Spinner } from "./ui";
 import {
   BookOpenIcon,
   GridIcon,
@@ -204,120 +204,90 @@ export default function Library() {
 
   return (
     <main className="mx-auto w-full max-w-[1280px] space-y-5 px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 md:pb-14 md:pl-24 animate-fade-in">
-      {/* Personal Library Hero & Continue Reading Banner */}
-      <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-7 text-white">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-
-        <div className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7 space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold text-white backdrop-blur-md">
-                <BookOpenIcon size={12} className="text-[#F59E0B]" />
-                <span>Personal eBook Collection</span>
-              </span>
-              <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-semibold text-[#e2dfff] backdrop-blur-md">
-                {books.length} {books.length === 1 ? "Book" : "Books"}
-              </span>
-            </div>
-
-            <h1 className="font-extrabold tracking-[-0.02em] text-white text-[26px] leading-[32px] sm:text-[34px] sm:leading-[42px]">
-              Personal Library
-            </h1>
-            <p className="max-w-xl text-sm text-[#e2dfff]">
-              Browse your personal reading collection, filter by shelf or language, and study with AI insights.
-            </p>
-          </div>
-
-          {/* Right Column: Continue Reading Spotlight or Quick Library Summary */}
-          <div className="lg:col-span-5">
-            {topContinue ? (
-              <div className="glass-hero-inner rounded-2xl p-4">
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1.5 font-label text-[11px] font-semibold uppercase tracking-wider text-[#e2dfff]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+      {/* Compact Personal Library Menu Banner */}
+      <MenuHeroCard
+        theme="blue"
+        layout="split"
+        icon={<BookOpenIcon size={19} />}
+        title="Personal Library"
+        eyebrow={`${books.length} ${books.length === 1 ? "Book" : "Books"}`}
+        description="Browse your reading collection, filter by shelf or language, and study with AI insights."
+        rightSlot={
+          topContinue ? (
+            <div className="glass-menu-inner flex items-center gap-3 rounded-xl p-2.5">
+              <BookThumbnailImg
+                bookId={topContinue.book.id}
+                cover={topContinue.book.cover}
+                title={topContinue.book.title}
+                className="h-12 w-9 shrink-0 rounded-lg shadow-sm ring-1 ring-white/40 dark:ring-white/15"
+              />
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-300">
                     Continue Reading
                   </span>
-                  <span className="rounded-full bg-white/18 px-2.5 py-0.5 font-label text-[11px] font-semibold text-white">
+                  <span className="font-label text-[10px] font-bold text-[#1E1B4B] dark:text-white">
                     {topContinue.progress.progressPercentage}%
                   </span>
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <BookThumbnailImg
-                    bookId={topContinue.book.id}
-                    cover={topContinue.book.cover}
-                    title={topContinue.book.title}
-                    className="h-16 w-11 sm:h-18 sm:w-13 shrink-0 rounded-xl shadow-sm ring-1 ring-white/30"
-                  />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <h2 className="line-clamp-1 text-sm font-bold text-white">
-                      {topContinue.book.title}
-                    </h2>
-                    <div className="flex items-center gap-1.5 text-xs text-[#e2dfff]">
-                      <span className="truncate">
-                        {topContinue.book.author || "Unknown"}
-                      </span>
-                      <span>•</span>
-                      <span className="font-semibold text-white shrink-0">
-                        Page {topContinue.progress.currentPage} /{" "}
-                        {topContinue.progress.totalPages}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 pt-1.5">
-                      <Link
-                        href={`/read/${topContinue.book.id}`}
-                        onMouseEnter={() =>
-                          prefetchPdf(`/api/books/${topContinue.book.id}/file`)
-                        }
-                        onTouchStart={() =>
-                          prefetchPdf(`/api/books/${topContinue.book.id}/file`)
-                        }
-                        className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 font-label text-[11px] font-semibold text-[#4F46E5] shadow-xs transition-all hover:bg-[#eef2ff] active:scale-95"
-                      >
-                        <BookOpenIcon size={12} /> Continue
-                      </Link>
-                      <Link
-                        href={`/book/${topContinue.book.id}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-white/25 bg-white/16 px-3 py-1.5 font-label text-[11px] font-semibold text-white backdrop-blur-md transition-all hover:bg-white/25"
-                      >
-                        <SparklesIcon size={12} className="text-[#F59E0B]" /> Ask AI
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+                <h2 className="line-clamp-1 text-xs font-bold text-[#1E1B4B] dark:text-white">
+                  {topContinue.book.title}
+                </h2>
+                <p className="text-[11px] text-[#464555] dark:text-slate-300 truncate">
+                  p. {topContinue.progress.currentPage} / {topContinue.progress.totalPages}
+                </p>
               </div>
-            ) : (
-              <div className="glass-hero-inner grid grid-cols-3 gap-2 rounded-2xl p-3.5 text-center">
-                <div className="rounded-xl bg-white/12 p-2.5">
-                  <span className="block text-base sm:text-lg font-extrabold text-white">
-                    {shelfCounts.reading}
-                  </span>
-                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
-                    Reading
-                  </span>
-                </div>
-                <div className="rounded-xl bg-white/12 p-2.5">
-                  <span className="block text-base sm:text-lg font-extrabold text-white">
-                    {shelfCounts.completed}
-                  </span>
-                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
-                    Completed
-                  </span>
-                </div>
-                <div className="rounded-xl bg-white/12 p-2.5">
-                  <span className="block text-base sm:text-lg font-extrabold text-white">
-                    {shelfCounts.favorites}
-                  </span>
-                  <span className="font-label text-[10px] font-semibold text-[#e2dfff]">
-                    Favorites
-                  </span>
-                </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <Link
+                  href={`/read/${topContinue.book.id}`}
+                  onMouseEnter={() =>
+                    prefetchPdf(`/api/books/${topContinue.book.id}/file`)
+                  }
+                  onTouchStart={() =>
+                    prefetchPdf(`/api/books/${topContinue.book.id}/file`)
+                  }
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-1.5 font-label text-[11px] font-semibold text-white shadow-sm transition-all hover:opacity-95 active:scale-95"
+                >
+                  <BookOpenIcon size={11} /> Read
+                </Link>
+                <Link
+                  href={`/book/${topContinue.book.id}`}
+                  className="glass-subtle inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 font-label text-[11px] font-semibold text-[#1E1B4B] dark:text-slate-200 hover:bg-white/80 dark:hover:bg-white/12"
+                >
+                  <SparklesIcon size={11} className="text-[#F59E0B]" /> AI
+                </Link>
               </div>
-            )}
-          </div>
-        </div>
-      </section>
+            </div>
+          ) : (
+            <div className="glass-menu-inner grid grid-cols-3 gap-2 rounded-xl p-2 text-center">
+              <div className="rounded-lg bg-indigo-500/8 dark:bg-white/6 py-1.5 px-2">
+                <span className="block text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {shelfCounts.reading}
+                </span>
+                <span className="font-label text-[10px] font-semibold text-[#464555] dark:text-slate-300">
+                  Reading
+                </span>
+              </div>
+              <div className="rounded-lg bg-emerald-500/8 dark:bg-white/6 py-1.5 px-2">
+                <span className="block text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {shelfCounts.completed}
+                </span>
+                <span className="font-label text-[10px] font-semibold text-[#464555] dark:text-slate-300">
+                  Done
+                </span>
+              </div>
+              <div className="rounded-lg bg-amber-400/12 dark:bg-white/6 py-1.5 px-2">
+                <span className="block text-sm font-extrabold text-[#1E1B4B] dark:text-white">
+                  {shelfCounts.favorites}
+                </span>
+                <span className="font-label text-[10px] font-semibold text-[#464555] dark:text-slate-300">
+                  Favorites
+                </span>
+              </div>
+            </div>
+          )
+        }
+      />
 
       {/* Unified Filter Tabs & Search Command Bar */}
       <section className="glass-card rounded-[2rem] p-4 sm:p-5 space-y-3.5">

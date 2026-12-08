@@ -12,7 +12,7 @@ import type {
   EnrichedChallenge,
 } from "@/lib/challengesService";
 import { CHALLENGE_PRESETS } from "@/lib/challengesService";
-import { Button, Spinner } from "./ui";
+import { Button, MenuHeroCard, ModalPortal, Spinner } from "./ui";
 import { useToast } from "./ui/Toast";
 import AuthPromptModal from "./AuthPromptModal";
 import {
@@ -310,32 +310,23 @@ export default function ReadingChallenges() {
       <div className="space-y-6 pb-10">
         {showAuthModal && <AuthPromptModal onClose={() => setShowAuthModal(false)} />}
 
-        <section className="glass-hero relative overflow-hidden rounded-[2rem] p-6 sm:p-9 text-white">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold backdrop-blur-md">
-              <TrophyIcon size={13} className="text-[#F59E0B]" />
-              <span>Quests & Milestone Badges</span>
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Reading Challenges
-            </h1>
-            <p className="text-sm sm:text-base text-[#e2dfff] leading-relaxed">
-              Join curated reading sprints, set custom page or book quests, automatically sync progress from your library, and unlock milestone badges.
-            </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => setShowAuthModal(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28)] transition-all hover:bg-[#eef2ff] hover:-translate-y-0.5 active:scale-95"
-              >
-                <TrophyIcon size={15} />
-                <span>Sign In to Join Challenges</span>
-              </button>
-            </div>
-          </div>
-        </section>
+        <MenuHeroCard
+          theme="amber"
+          icon={<TrophyIcon size={19} />}
+          title="Reading Challenges"
+          eyebrow="Quests & Badges"
+          description="Join curated reading sprints, set custom page or book quests, and unlock milestone badges."
+          rightSlot={
+            <button
+              type="button"
+              onClick={() => setShowAuthModal(true)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-2 font-label text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(245,158,11,0.5)] transition-all hover:opacity-95 active:scale-95"
+            >
+              <TrophyIcon size={14} />
+              <span>Sign In to Join</span>
+            </button>
+          }
+        />
 
         <section className="space-y-3">
           <h2 className="text-base sm:text-lg font-bold text-[#1E1B4B] dark:text-white">
@@ -391,55 +382,40 @@ export default function ReadingChallenges() {
     <div className="space-y-5 sm:space-y-6 pb-10">
       {showAuthModal && <AuthPromptModal onClose={() => setShowAuthModal(false)} />}
 
-      {/* Hero Banner */}
-      <section className="glass-hero relative overflow-hidden rounded-[2rem] p-5 sm:p-8 text-white">
-        <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#c3c0ff]/20 blur-3xl" />
-
-        <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-3 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/16 px-3 py-1 font-label text-xs font-semibold backdrop-blur-md">
-                <TrophyIcon size={12} className="text-[#F59E0B]" />
-                <span>Reading Challenges</span>
-              </span>
-              <span className="rounded-full border border-amber-300/35 bg-amber-400/20 px-2.5 py-1 font-label text-xs font-semibold text-amber-100 backdrop-blur-md">
-                {summary.currentStreak} Day Streak
-              </span>
-              <span className="rounded-full border border-white/18 bg-white/10 px-2.5 py-1 font-label text-xs font-medium text-[#e2dfff] backdrop-blur-md">
-                {summary.earnedBadgesCount} / {summary.totalBadgesCount} Badges Earned
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Reading Quests & Milestones
-            </h1>
-            <p className="text-sm text-[#e2dfff] leading-relaxed">
-              Challenge yourself with curated reading sprints or custom goals synced automatically with your pages, completed books, streaks, and flashcard reviews.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+      {/* Compact Reading Challenges Menu Banner */}
+      <MenuHeroCard
+        theme="amber"
+        icon={<TrophyIcon size={19} />}
+        title="Reading Quests & Milestones"
+        eyebrow={`${summary.currentStreak} Day Streak`}
+        badges={
+          <span className="glass-subtle rounded-full px-2.5 py-0.5 font-label text-[10px] font-medium text-[#464555] dark:text-slate-300">
+            {summary.earnedBadgesCount} / {summary.totalBadgesCount} Badges
+          </span>
+        }
+        description="Challenge yourself with reading sprints or custom goals synced automatically with your library."
+        rightSlot={
+          <>
             <button
               type="button"
               onClick={() => setIsCreateOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#4F46E5] shadow-[0_8px_24px_-6px_rgba(15,0,105,0.28)] transition-all hover:bg-[#eef2ff] hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-3.5 py-2 font-label text-xs font-semibold text-white shadow-[0_6px_16px_-4px_rgba(245,158,11,0.5)] transition-all hover:opacity-95 active:scale-95"
             >
-              <PlusIcon size={15} />
+              <PlusIcon size={13} />
               <span>Create Challenge</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("presets")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/20 px-4 py-2.5 font-label text-xs sm:text-sm font-semibold text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:bg-white/30 active:scale-95"
+              className="glass-subtle inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-label text-xs font-semibold text-[#1E1B4B] transition-all hover:bg-white/80 dark:text-slate-200 dark:hover:bg-white/12 active:scale-95"
             >
-              <SparklesIcon size={14} className="text-[#F59E0B]" />
+              <SparklesIcon size={13} className="text-[#F59E0B]" />
               <span>Explore Presets</span>
             </button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Schema Pending Warning Notice (if DB migration hasn't been pushed yet) */}
       {payload?.schemaPending && (
@@ -895,15 +871,13 @@ export default function ReadingChallenges() {
       )}
 
       {/* Create Custom Challenge Modal */}
-      {isCreateOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Create Custom Reading Challenge"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181445]/50 p-4 backdrop-blur-md"
-        >
-          <div className="glass-modal w-full max-w-lg rounded-[2rem] p-6 max-h-[92vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
+      <ModalPortal
+        open={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        ariaLabel="Create Custom Reading Challenge"
+        maxWidthClass="max-w-lg"
+      >
+            <div className="glass-divider flex items-center justify-between border-b pb-3.5">
               <div className="flex items-center gap-2">
                 <TrophyIcon size={18} className="text-[#F59E0B]" />
                 <h2 className="text-base font-bold text-[#1E1B4B] dark:text-white">
@@ -1076,7 +1050,7 @@ export default function ReadingChallenges() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="glass-divider flex justify-end gap-2 border-t pt-4">
                 <Button
                   type="button"
                   variant="ghost"
@@ -1090,9 +1064,7 @@ export default function ReadingChallenges() {
                 </Button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </ModalPortal>
     </div>
   );
 }
