@@ -12,7 +12,9 @@ import {
   FolderIcon,
   SettingsIcon,
   GridIcon,
+  LayersIcon,
   TranslateIcon,
+  TrophyIcon,
   UsersIcon,
   UserIcon,
 } from "./ui/icons";
@@ -59,6 +61,20 @@ export default function VerticalNav() {
         iconClass: "text-indigo-500 dark:text-indigo-400",
       },
       {
+        href: "/flashcards",
+        label: "Flashcards Studio",
+        icon: LayersIcon,
+        active: pathname === "/flashcards",
+        iconClass: "text-violet-500 dark:text-violet-400",
+      },
+      {
+        href: "/challenges",
+        label: "Reading Challenges",
+        icon: TrophyIcon,
+        active: pathname === "/challenges",
+        iconClass: "text-amber-500 dark:text-amber-400",
+      },
+      {
         href: "/translate",
         label: "AI Translate",
         icon: TranslateIcon,
@@ -89,21 +105,8 @@ export default function VerticalNav() {
   );
 
   const bottomBarItems = useMemo(
-    () => [
-      ...navItems,
-      ...(isOwner
-        ? [
-            {
-              href: "/admin",
-              label: "Admin Control Center",
-              icon: SettingsIcon,
-              active: pathname === "/admin",
-              iconClass: "text-amber-500 dark:text-amber-400",
-            },
-          ]
-        : []),
-    ],
-    [navItems, isOwner, pathname]
+    () => navItems.filter((item) => item.href !== "/profile").slice(0, 6),
+    [navItems]
   );
 
   const activeBottomItem = useMemo(
@@ -142,8 +145,9 @@ export default function VerticalNav() {
       const linkRect = targetLink.getBoundingClientRect();
       if (linkRect.width === 0) return;
 
-      const pillWidth = 42;
-      const pillHeight = 42;
+      const pillSize = bottomBarItems.length >= 6 ? 38 : 42;
+      const pillWidth = pillSize;
+      const pillHeight = pillSize;
       const nextX = Math.round(
         linkRect.left - wrapRect.left + (linkRect.width - pillWidth) / 2
       );

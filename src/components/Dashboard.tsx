@@ -19,8 +19,10 @@ import {
   InfoIcon,
   ClockIcon,
   FileTextIcon,
+  LayersIcon,
   SlidersIcon,
   TranslateIcon,
+  TrophyIcon,
   UsersIcon,
   StarIcon,
 } from "./ui/icons";
@@ -321,6 +323,22 @@ export default function Dashboard() {
                 <SparklesIcon size={14} className="text-[#F59E0B]" />
                 <span>Summon AI Bot</span>
               </button>
+
+              <Link
+                href="/flashcards"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-3.5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
+              >
+                <LayersIcon size={14} className="text-[#c3c0ff]" />
+                <span>Flashcards</span>
+              </Link>
+
+              <Link
+                href="/challenges"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/22 bg-white/12 px-3.5 py-2.5 font-label text-xs sm:text-sm font-semibold text-[#f3eeff] backdrop-blur-md transition-all hover:bg-white/22 hover:text-white active:scale-95"
+              >
+                <TrophyIcon size={14} className="text-[#F59E0B]" />
+                <span>Challenges</span>
+              </Link>
             </div>
           </div>
 
@@ -929,7 +947,7 @@ export default function Dashboard() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
           <Link
             href="/library"
             className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
@@ -948,10 +966,44 @@ export default function Dashboard() {
           </Link>
 
           <Link
-            href="/translate"
+            href="/flashcards"
             className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-violet-500/12 text-[#7C3AED] transition-transform group-hover:scale-105 dark:bg-violet-400/18 dark:text-[#d2bbff]">
+              <LayersIcon size={18} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
+                Flashcards
+              </h3>
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
+                SM-2 study studio
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href="/challenges"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400/18 text-[#F59E0B] transition-transform group-hover:scale-105 dark:bg-amber-400/18 dark:text-amber-300">
+              <TrophyIcon size={18} />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate text-xs sm:text-sm font-bold text-[#1E1B4B] dark:text-white">
+                Challenges
+              </h3>
+              <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
+                Quests & badges
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            href="/translate"
+            className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sky-500/12 text-sky-600 transition-transform group-hover:scale-105 dark:bg-sky-400/18 dark:text-sky-300">
               <TranslateIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
@@ -959,7 +1011,7 @@ export default function Dashboard() {
                 AI Translate
               </h3>
               <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
-                English & Khmer translation
+                English & Khmer
               </p>
             </div>
           </Link>
@@ -969,7 +1021,7 @@ export default function Dashboard() {
             onClick={() => window.dispatchEvent(new CustomEvent("open-ai-bot"))}
             className="glass-card glass-card-hover group flex items-center gap-3 rounded-[1.5rem] p-4 text-left"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-amber-400/18 text-[#F59E0B] transition-transform group-hover:scale-105 dark:bg-amber-400/18 dark:text-amber-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-purple-500/12 text-purple-600 transition-transform group-hover:scale-105 dark:bg-purple-400/18 dark:text-purple-300">
               <SparklesIcon size={18} />
             </div>
             <div className="min-w-0 flex-1">
@@ -977,7 +1029,7 @@ export default function Dashboard() {
                 Floating AI Bot
               </h3>
               <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
-                Summon companion chat
+                Companion chat
               </p>
             </div>
           </button>
@@ -994,7 +1046,7 @@ export default function Dashboard() {
                 Reading Groups
               </h3>
               <p className="truncate text-[11px] text-[#464555] dark:text-slate-300">
-                Shared folders & study clubs
+                Shared folders
               </p>
             </div>
           </Link>

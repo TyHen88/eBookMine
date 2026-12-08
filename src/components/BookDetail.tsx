@@ -21,6 +21,7 @@ import {
   ShareIcon,
   ClockIcon,
   FileTextIcon,
+  LayersIcon,
   StarIcon,
   TagIcon,
   CheckIcon,
@@ -415,6 +416,15 @@ export default function BookDetail({ id }: { id: string }) {
                       <DownloadIcon size={15} />
                       <span>Download PDF</span>
                     </a>
+
+                    <Link
+                      href={`/flashcards?bookId=${book.id}`}
+                      className={buttonClass({ variant: "secondary", size: "md" })}
+                      title="Study or generate flashcards for this book"
+                    >
+                      <LayersIcon size={15} className="text-[#7C3AED] dark:text-[#d2bbff]" />
+                      <span>Study Flashcards</span>
+                    </Link>
 
                     <button
                       onClick={() => {

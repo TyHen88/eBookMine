@@ -6,11 +6,13 @@ import { signOut, useSession } from "next-auth/react";
 import {
   BookOpenIcon,
   GridIcon,
+  LayersIcon,
   LogoIcon,
   LogOutIcon,
   SettingsIcon,
   SparklesIcon,
   TranslateIcon,
+  TrophyIcon,
   UserIcon,
   UsersIcon,
 } from "./ui/icons";
@@ -39,6 +41,18 @@ export default function Header() {
       active: pathname === "/library" || pathname?.startsWith("/book/"),
     },
     {
+      href: "/flashcards",
+      label: "Flashcards",
+      icon: LayersIcon,
+      active: pathname === "/flashcards",
+    },
+    {
+      href: "/challenges",
+      label: "Challenges",
+      icon: TrophyIcon,
+      active: pathname === "/challenges",
+    },
+    {
       href: "/translate",
       label: "Translate",
       icon: TranslateIcon,
@@ -53,12 +67,6 @@ export default function Header() {
             active:
               pathname === "/groups" || pathname?.startsWith("/groups/"),
           },
-          {
-            href: "/profile",
-            label: "Profile",
-            icon: UserIcon,
-            active: pathname === "/profile",
-          },
         ]
       : []),
   ];
@@ -69,6 +77,10 @@ export default function Header() {
       ? "Profile"
       : pathname === "/admin"
       ? "Admin"
+      : pathname === "/flashcards"
+      ? "Flashcards"
+      : pathname === "/challenges"
+      ? "Challenges"
       : "Workspace");
 
   return (

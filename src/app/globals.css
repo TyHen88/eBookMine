@@ -288,6 +288,26 @@ body {
       transparent 100%
     );
   }
+
+  /* 3D Flashcard Flip Utilities */
+  .flashcard-perspective {
+    perspective: 1200px;
+  }
+  .flashcard-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flashcard-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flashcard-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flashcard-back {
+    transform: rotateY(180deg);
+  }
 }
 
 @keyframes glass-shimmer-sweep {
